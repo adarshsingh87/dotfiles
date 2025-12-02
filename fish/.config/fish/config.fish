@@ -1,6 +1,7 @@
 source /usr/share/cachyos-fish-config/cachyos-config.fish
 alias btop="btop --force-utf"
 alias cd="z"
+alias fastfetch="fastfetch --logo ~/.config/fastfetch/logo.txt --logo-type auto"
 # overwrite greeting
 # potentially disabling fastfetch
 #function fish_greeting
