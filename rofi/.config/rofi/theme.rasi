@@ -1,8 +1,8 @@
 * {
-    main-bg:            #040507B3;
-    main-fg:            #CCDDFFE6;
-    main-br:            #7D848CE6;
-    main-ex:            #20252AE6;
-    select-bg:          #AAD3F080;
-    select-fg:          #294152E6;
+    main-bg:            #2F3642B3;
+    main-fg:            #CCDFFFE6;
+    main-br:            #7499B7E6;
+    main-ex:            #4C5163E6;
+    select-bg:          #F0B3AA80;
+    select-fg:          #522E29E6;
 }
