@@ -6,7 +6,9 @@ font-feature = "ss01"
 font-feature = "ss02"
 font-feature = "ss03"
 background-opacity = 0.55
-theme = Rose Pine
 working-directory = home
 custom-shader = ./glow.glsl
 font-size = 12
+
+# source the theme
+config-file = theme
