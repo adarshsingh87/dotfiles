@@ -128,11 +128,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         float weight = s.z;
         vec4 c = toOklab(texture(iChannel0, uv + s.xy * step));
         if (c.x > DIM_CUTOFF && c.a > 0.01) {
-          glow.yz += c.yz * weight * 0.15;
+          glow.yz += c.yz * weight * 0.075;
           if (c.x <= BRIGHT_CUTOFF) {
-            glow.x += c.x * weight * 0.025;
+            glow.x += c.x * weight * 0.02;
           } else {
-            glow.x += c.x * weight * 0.05;
+            glow.x += c.x * weight * 0.045;
           }
         }
       }
