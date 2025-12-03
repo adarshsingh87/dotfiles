@@ -6,16 +6,12 @@ cursor-color = #BD7B71
 
 
 palette = 0=#293852
-palette = 1=#FFD3CC
-palette = 2=#CCD7FF
 palette = 3=#CCE8FF
 palette = 4=#9AB6E6
 palette = 5=#9AAAE6
 palette = 6=#9AC4E6
 palette = 7=#FFD3CC
 palette = 8=#576C8F
-palette = 9=#F0B3AA
-palette = 10=#AAB9F0
 palette = 11=#AAD1F0
 palette = 12=#9AB6E6
 palette = 13=#9AAAE6
