@@ -1,19 +1,19 @@
 foreground = #FFFFFF
-background = #534774
-selection-foreground = #534774
+background = #09151C
+selection-foreground = #09151C
 selection-background = #FFFFFF
-cursor-color = #B3677F
+cursor-color = #7BE2F7
 
 
-palette = 0=#342952
-palette = 3=#FFCCF7
-palette = 4=#AE9AE6
-palette = 5=#C79AE6
-palette = 6=#E69AD9
-palette = 7=#FFCCDC
-palette = 8=#66578F
-palette = 11=#F0AAE4
-palette = 12=#AE9AE6
-palette = 13=#C79AE6
-palette = 14=#E69AD9
-palette = 15=#F0AAC0
+palette = 0=#294352
+palette = 3=#CCEEFF
+palette = 4=#9ACAE6
+palette = 5=#9AC9E6
+palette = 6=#9ACCE6
+palette = 7=#CCF6FF
+palette = 8=#577A8F
+palette = 11=#AAD8F0
+palette = 12=#9ACAE6
+palette = 13=#9AC9E6
+palette = 14=#9ACCE6
+palette = 15=#AAE4F0

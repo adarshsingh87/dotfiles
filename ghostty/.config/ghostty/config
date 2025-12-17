@@ -1,3 +1,6 @@
+# source the theme
+config-file = theme
+
 font-family = "Monaspace Radon NF"
 font-feature = "+dlig"
 font-feature = "+liga"
@@ -10,10 +13,10 @@ working-directory = home
 custom-shader = ./glow.glsl
 font-size = 12
 
-# source the theme
-config-file = theme
-
 palette = 1=#e78284
 palette = 2=#a6d189
 palette = 9=#e67172
 palette = 10=#8ec772
+
+cursor-style = block_hollow
+cursor-style-blink = true
