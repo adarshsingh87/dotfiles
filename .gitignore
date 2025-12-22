@@ -1,0 +1,7 @@
+*/**/clipboard
+vicinae/.local/share/vicinae/clipboard-data
+**/**/clipboard-data
+**/**/*.db
+**/**/*.db-wal
+**/**/*.db-shm
+
