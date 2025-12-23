@@ -10,3 +10,5 @@ wallpaperPath="$baseDir/$wallpaper"
 
 rm ~/dotfiles/hyde/.config/hyde/themes/Crimson\ Blade/wall.set
 exec ln -s "$wallpaperPath" ~/dotfiles/hyde/.config/hyde/themes/Crimson\ Blade/wall.set
+exec swww img "$wallpaperPath" --transition-type=center --transition-fps=60 --transition-duration=1
+exec matugen image "$wallpaperPath"

@@ -13,11 +13,15 @@
    "favicon_service": "google",
    "theme": {
       "dark": {
-         "name": "Wallbash",
+         "name": "matugen",
          "icon_theme": "Tela circle dracula"
       }
    },
    "launcher_window": {
       "opacity": 0.65
-   }
+   },
+   "fallbacks": [
+      "@tegola/store.raycast.duck-duck-go-search:index",
+      "files:search"
+   ]
 }
