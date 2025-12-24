@@ -31,14 +31,14 @@ format = "[](fg:color1 bg:color4)[󰉋](bg:color1 fg:color2)[ ](fg:color1 
 "Pictures" = " "
 
 [git_branch]
-format = "[](fg:color8 bg:color4)[](bg:color8 fg:color5)[](fg:color8 bg:color4)[(bg:color8 fg:color5) $branch$git_status](fg:color3 bg:color4)[](fg:color4)"
+format = "[](fg:color8 bg:color4)[](bg:color8 fg:color5)[](fg:color8 bg:color4)[(bg:color8 fg:color5) $branch$git_status](fg:color3 bg:color4)[](fg:color4)"
 
 [nodejs]
 symbol = ""
 format = "[](fg:color8 bg:color4)[${symbol} ${version}](bg:color8 fg:color5)[](fg:color8 bg:color4)"
 
 [time]
-format = "[](fg:color8 bg:color4)[ ](bg:color8 fg:color5)[](fg:color8 bg:color4)[(bg:color8 fg:color5) $time](fg:color3 bg:color4)[](fg:color4) "
+format = "[](fg:color8 bg:color4)[](bg:color8 fg:color5)[](fg:color8 bg:color4)[(bg:color8 fg:color5) $time](fg:color3 bg:color4)[](fg:color4) "
 disabled = false
 time_format = "%R" # Hour:Minute Format
 

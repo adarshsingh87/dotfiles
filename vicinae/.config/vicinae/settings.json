@@ -10,7 +10,7 @@
 
 {
    "close_on_focus_loss": true,
-   "favicon_service": "google",
+   "favicon_service": "twenty",
    "theme": {
       "dark": {
          "name": "matugen",
