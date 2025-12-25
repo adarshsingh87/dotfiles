@@ -2,5 +2,5 @@ background = #121318
 foreground = #e3e2e9
 cursor-color = #e3e2e9
 cursor-text = #c5c6d0
-selection-background = #c0c6dd
-selection-foreground = #2a3042
+selection-background = #c1c5dd
+selection-foreground = #2b3042

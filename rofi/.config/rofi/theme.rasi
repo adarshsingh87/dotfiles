@@ -3,7 +3,7 @@
     main-fg:            #e3e2e9;
     main-br:            #e3e2e9;
     main-ex:            #c5c6d0;
-    select-bg:          #c0c6dd;
-    select-fg:          #2a3042;
+    select-bg:          #c1c5dd;
+    select-fg:          #2b3042;
 }
 
