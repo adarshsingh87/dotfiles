@@ -16,7 +16,7 @@
   //  ? Declaring the groups
   "group/pill#2": {
     "orientation": "inherit",
-    "modules": ["clock#utc"]
+    "modules": ["custom/hyprsunset", "idle_inhibitor"]
   },
   "group/pill#1": {
     "orientation": "inherit",
