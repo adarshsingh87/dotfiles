@@ -18,7 +18,6 @@
     },
     "window": {
         "csd": true,
-        "opacity": 0.98,
         "rounding": 10
     }
 }
