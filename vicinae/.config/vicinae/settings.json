@@ -19,11 +19,13 @@
    },
    "launcher_window": {
       "opacity": 0.35,
+      "client_side_decorations": {
+         "enabled": true
+      },
       "dim_around": false,
       "blur": {
          "enabled": true
-      },
-      "dim_around": false
+      }
    },
    "fallbacks": [
       "@tegola/store.raycast.duck-duck-go-search:index",
