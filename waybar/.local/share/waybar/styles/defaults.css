@@ -267,3 +267,41 @@ window#waybar.bottom #pill-in,
 window#waybar.bottom #pill-out {
   background-color: rgba(0, 0, 0, 0.3);
 }
+
+#temperature,
+#temperature.warning,
+#temperature.critical {
+  background-color: transparent;
+}
+
+menu {
+  background-color: @main-bg;
+}
+
+menu menuitem:hover {
+  background-color: @wb-act-bg;
+  color: @wb-act-fg;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+tooltip,
+menu {
+  animation-name: fadeIn;
+  animation-duration: 0.25s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+}
+
+window.popup decoration {
+  border-width: 0.1em;
+  border-color: @main-fg;
+}
