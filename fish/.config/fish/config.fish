@@ -9,6 +9,11 @@ alias fastfetch="fastfetch --logo ~/.config/fastfetch/logo.txt --logo-type auto"
 #end
 
 string match -q "$TERM_PROGRAM" kiro and . (kiro --locate-shell-integration-path fish)
+fish_add_path ~/Android/sdk
+fish_add_path ~/Android/sdk/cmdline-tools/latest/bin
+fish_add_path ~/Android/sdk/platform-tools
+fish_add_path ~/Android/sdk/emulator
+
 
 set -x TERM xterm-256color
 zoxide init fish | source
