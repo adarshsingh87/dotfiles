@@ -1,6 +1,7 @@
 source /usr/share/cachyos-fish-config/cachyos-config.fish
 alias btop="btop --force-utf"
 alias cd="z"
+alias ls="lsd"
 alias fastfetch="fastfetch --logo ~/.config/fastfetch/logo.txt --logo-type auto"
 # overwrite greeting
 # potentially disabling fastfetch
@@ -18,3 +19,4 @@ fish_add_path ~/Android/sdk/emulator
 set -x TERM xterm-256color
 zoxide init fish | source
 starship init fish | source
+thefuck --alias | source

@@ -1,5 +1,5 @@
 # source the theme
-config-file = ./themes/Matugen
+# config-file = ./themes/Matugen
 
 font-family = "Monaspace Radon NF"
 font-feature = "+dlig"
@@ -12,6 +12,7 @@ background-opacity = 0.55
 working-directory = home
 custom-shader = ./glow.glsl
 font-size = 12
+theme = Matugen
 
 # palette = 1=#e78284
 # palette = 2=#a6d189
