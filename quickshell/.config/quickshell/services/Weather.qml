@@ -54,7 +54,7 @@ Singleton {
         temp.sunset = data?.astronomy?.sunset || "0.0";
         temp.windDir = data?.current?.winddir16Point || "N";
         temp.wCode = data?.current?.weatherCode || "113";
-        temp.city = data?.location?.areaName[0]?.value || "City";
+        temp.city = data?.location?.areaName[0]?.value || root.city || "City";
         temp.temp = "";
         temp.tempFeelsLike = "";
         if (root.useUSCS) {
@@ -83,17 +83,18 @@ Singleton {
     function getData() {
         let command = "curl -s wttr.in";
 
-        if (root.gpsActive && root.location.valid) {
-            command += `/${root.location.lat},${root.location.long}`;
+        if ((root.location.lat && root.location.lon)) {
+            command += `/${root.location.lat},${root.location.lon}`;
         } else {
             command += `/${formatCityName(root.city)}`;
         }
 
         // format as json
         command += "?format=j1";
+        console.info("[WeatherService] Fetching weather data from", command);
         command += " | ";
         // only take the current weather, location, asytronmy data
-        command += "jq '{current: .current_condition[0], location: .nearest_area[0], astronomy: .weather[0].astronomy[0]}'";
+        command += "jq '{current: .data.current_condition[0], location: .nearest_area[0], astronomy: .data.weather[0].astronomy[0]}'";
         fetcher.command[2] = command;
         fetcher.running = true;
     }
@@ -106,6 +107,7 @@ Singleton {
         if (!root.gpsActive) return;
         console.info("[WeatherService] Starting the GPS service.");
         positionSource.start();
+        getData();
     }
 
     Process {
