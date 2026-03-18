@@ -35,6 +35,23 @@ Item {
             color: Appearance.colors.colOnLayer1
             text: DateTime.longDate
         }
+
+        StyledText {
+            id: utcTime
+            font.pixelSize: Appearance.font.pixelSize.small
+            color: Appearance.colors.colOnLayer1
+            text: `${new Date().toISOString().split('T')[1].split(":")[0]}:${new Date().toISOString().split('T')[1].split(":")[1]} UTC`
+
+            Timer {
+                interval: 1000
+                running: true
+                repeat: true
+                onTriggered: {
+                    utcTime.text = new Date().toISOString().split('T')[1].split(":")[0] + ":" + new Date().toISOString().split('T')[1].split(":")[1] + " UTC"
+                }
+            }
+        }
+
     }
 
     MouseArea {
