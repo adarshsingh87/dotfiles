@@ -83,18 +83,20 @@ Item { // Bar content region
             spacing: 4
 
             // Left sidebar button in its own BarGroup
-            BarGroup {
-                Layout.alignment: Qt.AlignVCenter
-                Layout.leftMargin: Appearance.rounding.screenRounding
-
-                LeftSidebarButton {
-                    id: leftSidebarButton
-                    colBackground: barLeftSideMouseArea.hovered ? Appearance.colors.colLayer1Hover : ColorUtils.transparentize(Appearance.colors.colLayer1Hover, 1)
-                }
-            }
+            // BarGroup {
+            //     Layout.alignment: Qt.AlignVCenter
+            //     Layout.leftMargin: Appearance.rounding.screenRounding
+            //
+            //     LeftSidebarButton {
+            //         id: leftSidebarButton
+            //         colBackground: ColorUtils.transparentize(Appearance.colors.colLayer1Hover, 0)
+            //     }
+            // }
 
             // Active window in its own BarGroup
             BarGroup {
+                Layout.alignment: Qt.AlignVCenter
+                Layout.leftMargin: Appearance.rounding.screenRounding
                 Layout.fillHeight: true
                 visible: root.useShortenedForm === 0 && activeWindowItem.biggestWindow !== null
 

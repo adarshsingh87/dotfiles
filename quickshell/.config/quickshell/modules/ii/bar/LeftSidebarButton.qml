@@ -14,7 +14,7 @@ RippleButton {
     property bool animeEnabled: Config.options.policies.weeb !== 0
     visible: aiChatEnabled || translatorEnabled || animeEnabled
 
-    property real buttonPadding: 5
+    property real buttonPadding: 0
     implicitWidth: distroIcon.width + buttonPadding * 2
     implicitHeight: distroIcon.height + buttonPadding * 2
     buttonRadius: Appearance.rounding.full
