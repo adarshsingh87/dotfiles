@@ -109,7 +109,7 @@ change_volume() {
         ;;
     esac
 
-    notify_vol "$vol"
+    # notify_vol "$vol"
 }
 
 toggle_mute() {
@@ -126,7 +126,7 @@ toggle_mute() {
         else
             pamixer "$srce" -t
         fi
-        notify_mute
+        # notify_mute
         ;;
     "playerctl")
         local volume_file
@@ -142,7 +142,7 @@ toggle_mute() {
                 playerctl --player="$srce" volume 0.5 # Default to 50% if no saved volume
             fi
         fi
-        notify_mute
+        # notify_mute
         ;;
     esac
 }
