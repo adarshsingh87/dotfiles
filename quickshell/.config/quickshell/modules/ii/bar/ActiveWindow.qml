@@ -43,8 +43,10 @@ Item {
             color: Appearance.colors.colOnLayer0
             elide: Text.ElideRight
             text: root.focusingThisMonitor && root.activeWindow?.activated && root.biggestWindow ? 
-                root.activeWindow?.title :
-                (root.biggestWindow?.title) ?? `${Translation.tr("Workspace")} ${monitor?.activeWorkspace?.id ?? 1}`
+                `${root.activeWindow?.title?.slice(0, 50)}${root.activeWindow?.title?.length > 50 ? '...' : ''}` :
+                root.biggestWindow?.title ? 
+                `${root.biggestWindow?.title?.slice(0,30)}${root.biggestWindow?.title?.length > 30 ? '...' : ''}` 
+                : `${Translation.tr("Workspace")} ${monitor?.activeWorkspace?.id ?? 1}`
         }
 
     }
