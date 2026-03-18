@@ -11,17 +11,23 @@
 {
    "$schema": "https://vicinae.com/schemas/config.json",
    "close_on_focus_loss": true,
-   "favicon_service": "twenty",
+   "pop_to_root_on_close": true,
+   "activate_on_single_click": true,
+   "favicon_service": "none",
+   "search_files_in_root": true,
    "theme": {
       "dark": {
          "name": "matugen",
          "icon_theme": "Tela circle dracula"
       }
    },
+   "telemetry": {
+      "system_info": false
+   },
    "launcher_window": {
       "opacity": 0.35,
       "client_side_decorations": {
-         "enabled": true
+         "enabled": false
       },
       "dim_around": false,
       "blur": {
@@ -33,6 +39,17 @@
       "files:search"
    ],
    "providers": {
+      "@leiserfg/store.vicinae.ssh": {
+         "enabled": true,
+         "preferences": {
+            "terminal": ""
+         }
+      },
+      "@sovereign/store.vicinae.hypr-keybinds": {
+         "preferences": {
+            "keybindsConfigPath": "~/.config/hypr/keybindings.conf"
+         }
+      },
       "applications": {
          "preferences": {
             "paths": [
@@ -41,6 +58,22 @@
                "/usr/share/applications",
                "/var/lib/snapd/desktop/applications"
             ]
+         }
+      },
+      "clipboard": {
+         "preferences": {
+            "encryption": false,
+            "eraseOnStartup": false,
+            "ignorePasswords": false,
+            "monitoring": true
+         }
+      },
+      "files": {
+         "preferences": {
+            "autoIndexing": true,
+            "excludedPaths": "**/node_modules/*",
+            "paths": "/home/nokia3310",
+            "watcherPaths": ""
          }
       }
    }
