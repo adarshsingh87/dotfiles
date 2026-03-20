@@ -16,12 +16,12 @@ post_hook = 'pkill -SIGUSR2 ghostty'
 [templates.waybar]
 input_path = '~/.config/matugen/templates/waybar.css'
 output_path = '~/.config/waybar/theme.css'
-post_hook = 'pkill -SIGUSR2 waybar'
+# post_hook = 'pkill -SIGUSR2 waybar'
 
 [templates.swaync]
 input_path = '~/.config/matugen/templates/colors.css'
 output_path = '~/.config/swaync/theme.css'
-post_hook = 'swaync-client -rs'
+# post_hook = 'swaync-client -rs'
 
 [templates.vicinae]
 input_path = '~/.config/matugen/templates/vicinae.toml'
