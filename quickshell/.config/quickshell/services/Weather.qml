@@ -94,7 +94,7 @@ Singleton {
         console.info("[WeatherService] Fetching weather data from", command);
         command += " | ";
         // only take the current weather, location, asytronmy data
-        command += "jq '{current: .data.current_condition[0], location: .nearest_area[0], astronomy: .data.weather[0].astronomy[0]}'";
+        command += "jq '{current: .current_condition[0], location: .nearest_area[0], astronomy: .weather[0].astronomy[0]}'";
         fetcher.command[2] = command;
         fetcher.running = true;
     }
