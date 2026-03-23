@@ -20,6 +20,8 @@ Item {
 
     property list<var> pinnedItems: TrayService.pinnedItems
     property list<var> unpinnedItems: TrayService.unpinnedItems
+    property list<var> passiveItems: TrayService.passiveItems
+    property list<var> excludedItems: Config.options.tray.excludedApps
     onUnpinnedItemsChanged: {
         if (unpinnedItems.length == 0) root.closeOverflowMenu();
     }
@@ -66,6 +68,24 @@ Item {
         anchors.fill: parent
         rowSpacing: 8
         columnSpacing: 15
+
+
+        Repeater {
+            model: ScriptModel {
+                values: root.pinnedItems
+            }
+
+            delegate: SysTrayItem {
+                required property SystemTrayItem modelData
+                item: modelData
+                Layout.fillHeight: !root.vertical
+                Layout.fillWidth: root.vertical
+                onMenuClosed: root.releaseFocus();
+                onMenuOpened: (qsWindow) => {
+                    root.setExtraWindowAndGrabFocus(qsWindow);
+                }
+            }
+        }
 
         RippleButton {
             id: trayOverflowButton
@@ -124,29 +144,13 @@ Item {
             }
         }
 
-        Repeater {
-            model: ScriptModel {
-                values: root.pinnedItems
-            }
-
-            delegate: SysTrayItem {
-                required property SystemTrayItem modelData
-                item: modelData
-                Layout.fillHeight: !root.vertical
-                Layout.fillWidth: root.vertical
-                onMenuClosed: root.releaseFocus();
-                onMenuOpened: (qsWindow) => {
-                    root.setExtraWindowAndGrabFocus(qsWindow);
-                }
-            }
-        }
-
         StyledText {
             Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
             font.pixelSize: Appearance.font.pixelSize.larger
             color: Appearance.colors.colSubtext
             text: "•"
-            visible: root.showSeparator && SystemTray.items.values.length > 0
+            visible: root.showSeparator && SystemTray.items.values.length > (root.pinnedItems.length + root.unpinnedItems.length + root.passiveItems.length + root.excludedItems.length)
+
         }
     }
 }

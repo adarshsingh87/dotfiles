@@ -486,6 +486,7 @@ Singleton {
                 property bool invertPinnedItems: true // Makes the below a whitelist for the tray and blacklist for the pinned area
                 property list<var> pinnedItems: [ "Fcitx" ]
                 property bool filterPassive: true
+                property list<var> excludedApps: ['nm-applet']
             }
 
             property JsonObject musicRecognition: JsonObject {
