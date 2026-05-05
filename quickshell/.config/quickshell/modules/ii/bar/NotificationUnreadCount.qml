@@ -28,11 +28,11 @@ MaterialSymbol {
 
         StyledText {
             id: notificationCounterText
-            visible: root.showUnreadCount
+            visible: Notifications.list.length > 0
             anchors.centerIn: parent
             font.pixelSize: Appearance.font.pixelSize.smallest
             color: Appearance.colors.colLayer0
-            text: Notifications.unread
+            text: Notifications.list.length
         }
     }
 }

@@ -30,11 +30,11 @@ Item {
         anchors.fill: parent
         acceptedButtons: Qt.MiddleButton | Qt.BackButton | Qt.ForwardButton | Qt.RightButton | Qt.LeftButton
         onPressed: (event) => {
-            if (event.button === Qt.MiddleButton) {
+            if (event.button === Qt.MiddleButton || event.button === Qt.RightButton) {
                 activePlayer.togglePlaying();
             } else if (event.button === Qt.BackButton) {
                 activePlayer.previous();
-            } else if (event.button === Qt.ForwardButton || event.button === Qt.RightButton) {
+            } else if (event.button === Qt.ForwardButton ) {
                 activePlayer.next();
             } else if (event.button === Qt.LeftButton) {
                 GlobalStates.mediaControlsOpen = !GlobalStates.mediaControlsOpen
@@ -55,7 +55,7 @@ Item {
             value: activePlayer?.position / activePlayer?.length
             implicitSize: 20
             colPrimary: Appearance.colors.colOnSecondaryContainer
-            enableAnimation: false
+            enableAnimation: true
 
             Item {
                 anchors.centerIn: parent

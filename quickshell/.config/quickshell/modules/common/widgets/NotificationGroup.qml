@@ -86,12 +86,12 @@ MouseArea { // Notification group area
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
 
         onPressed: {
-            if (mouse.button === Qt.RightButton) 
+            // if (mouse.button === Qt.RightButton) 
                 root.toggleExpanded();
         }
 
         onClicked: (mouse) => {
-            if (mouse.button === Qt.MiddleButton) 
+            // if (mouse.button === Qt.MiddleButton) 
                 root.destroyWithAnimation();
         }
 

@@ -66,13 +66,22 @@ Item { // Notification item area
         id: dragManager
         anchors.fill: root
         anchors.leftMargin: root.expanded ? -notificationIcon.implicitWidth : 0
-        interactive: expanded
+        interactive: true
         automaticallyReset: false
-        acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
 
         onClicked: (mouse) => {
             if (mouse.button === Qt.MiddleButton) {
                 root.destroyWithAnimation();
+            } else if (mouse.button === Qt.LeftButton) {
+                const tempModel = notificationObject.actions[0]
+                if(tempModel && tempModel.identifier) {
+                    Notifications.attemptInvokeAction(notificationObject.notificationId, tempModel.identifier);
+                } else {
+                    root.destroyWithAnimation();
+                }
+            } else if (mouse.button === Qt.RightButton) {
+                root.expanded = !root.expanded;
             }
         }
 

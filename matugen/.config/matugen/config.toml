@@ -36,9 +36,9 @@ output_path = '~/.config/starship.toml'
 input_path = '~/.config/matugen/templates/rofi.rasi'
 output_path = '~/.config/rofi/theme.rasi'
 
-# [templates.neovim]
-# input_path = './templates/nvim.lua'
-# output_path = '~/.config/nvim/matugen.lua'
+[templates.neovim]
+input_path = './templates/nvim.lua'
+output_path = '~/.config/nvim/matugen.lua'
 
 [templates.gtk3]
 input_path = '~/.config/matugen/templates/gtk-colors.css'
@@ -57,7 +57,6 @@ output_path = '~/.config/qt5ct/colors/matugen.conf'
 input_path = '~/.config/matugen/templates/qt.conf'
 output_path = '~/.config/qt6ct/colors/matugen.conf'
 
-
 [templates.kvantum_kvconfig]
 input_path = '~/.config/matugen/templates/kvantum-colors.kvconfig'
 output_path = '~/.config/Kvantum/matugen/matugen.kvconfig'
@@ -69,3 +68,36 @@ output_path = '~/.config/Kvantum/matugen/matugen.svg'
 [templates.quickshell]
 input_path = '~/.config/matugen/templates/quickshell.json'
 output_path = '~/.local/state/quickshell/user/generated/colors.json'
+
+[templates.fish]
+input_path = '~/.config/matugen/templates/fish-colors.theme'
+output_path = '~/.config/fish/themes/Matugen.theme'
+
+[templates.hyprland]
+input_path = '~/.config/matugen/templates/hyprland.conf'
+output_path = '~/.config/hypr/themes/colors.conf'
+
+[templates.hyprland-borders]
+input_path = '~/.config/matugen/templates/hyprland-borders.conf'
+output_path = '~/.config/hypr/borders.conf'
+
+[templates.zen]
+input_path = '~/.config/matugen/templates/zen.css'
+output_path = '~/.zen/mp3ovtl7.Default (release)/chrome/color.css'
+
+[templates.github]
+input_path = '~/.config/matugen/templates/github.css'
+output_path = '~/.zen/mp3ovtl7.Default (release)/chrome/github.css'
+
+[templates.youtube]
+input_path = '~/.config/matugen/templates/youtube.css'
+output_path = '~/.zen/mp3ovtl7.Default (release)/chrome/youtube.css'
+
+[templates.pywalfox]
+input_path = '~/.config/matugen/templates/pywalfox.json'
+output_path = '~/.cache/wal/colors.json'
+post_hook = 'pywalfox update'
+
+[templates.opencode]
+input_path = '~/.config/matugen/templates/opencode.json'
+output_path = '~/.config/opencode/themes/matugen.json'
