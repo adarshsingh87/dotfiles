@@ -1,23 +1,23 @@
-set fish_color_autosuggestion 9f8c8d
+set fish_color_autosuggestion a08c8a
 set fish_color_cancel -r
-set fish_color_command ffb2b7
-set fish_color_comment 9f8c8d
+set fish_color_command ffb4ab
+set fish_color_comment a08c8a
 set fish_color_cwd green
 set fish_color_cwd_root red
-set fish_color_end e7c08e
+set fish_color_end e0c38c
 set fish_color_error ffb4ab
-set fish_color_escape 9f8c8d
+set fish_color_escape a08c8a
 set fish_color_history_current --bold
 set fish_color_host normal
 set fish_color_host_remote yellow
-set fish_color_keyword ffb2b7
-set fish_color_match e7c08e
+set fish_color_keyword ffb4ab
+set fish_color_match e0c38c
 set fish_color_normal normal
-set fish_color_operator e7c08e
-set fish_color_option 8f4a50
-set fish_color_param 8f4a50
-set fish_color_quote e6bdbe
-set fish_color_redirection 8f4a50
+set fish_color_operator e0c38c
+set fish_color_option 904a43
+set fish_color_param 904a43
+set fish_color_quote e7bdb8
+set fish_color_redirection 904a43
 
 
 set fish_color_search_match 'bryellow'  '--background=brblack'
