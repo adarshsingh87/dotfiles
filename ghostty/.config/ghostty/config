@@ -12,7 +12,7 @@ background-opacity = 0.55
 working-directory = home
 custom-shader = ./glow.glsl
 font-size = 12
-theme = Matugen
+theme = Rose Pine
 
 # palette = 1=#e78284
 # palette = 2=#a6d189
