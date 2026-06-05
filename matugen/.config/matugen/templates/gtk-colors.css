@@ -1,118 +1,512 @@
-/*
-* GTK Colors
-* Generated with Matugen
-*/
+/* GTK Theme with Matugen Colors - Blur & Transparency Focus */
 
-@define-color accent_color @accent_bg_color;
-@define-color accent_bg_color {{colors.primary_fixed_dim.default.hex}};
-@define-color accent_fg_color {{colors.on_primary_fixed.default.hex}};
-@define-color card_bg_color {{colors.surface.default.hex}};
-@define-color card_fg_color @window_fg_color;
-@define-color card_shade_color {{colors.shadow.default.hex}};
-@define-color destructive_color @error_color;
-@define-color destructive_bg_color @error_bg_color;
-@define-color destructive_fg_color @error_fg_color;
-@define-color error_color {{colors.error.default.hex}};
-@define-color error_bg_color {{colors.error_container.default.hex}};
-@define-color error_fg_color {{colors.on_error_container.default.hex}};
-@define-color headerbar_bg_color @window_bg_color;
-@define-color headerbar_fg_color @window_fg_color;
-@define-color headerbar_backdrop_color @window_bg_color;
-@define-color headerbar_border_color @window_bg_color;
-@define-color headerbar_shade_color {{colors.shadow.default.hex}};
-@define-color popover_bg_color @window_bg_color;
-@define-color popover_fg_color @window_fg_color;
-@define-color secondary_sidebar_bg_color @window_bg_color;
-@define-color secondary_sidebar_fg_color @window_fg_color;
-@define-color secondary_sidebar_backdrop_color @window_bg_color;
-@define-color secondary_sidebar_boder_color @window_bg_color;
-@define-color secondary_sidebar_shade_color {{colors.shadow.default.hex}};
-@define-color sidebar_bg_color @window_bg_color;
-@define-color sidebar_fg_color @window_fg_color;
-@define-color sidebar_backdrop_color @window_bg_color;
-@define-color sidebar_shade_color {{colors.shadow.default.hex}};
-@define-color success_color {{colors.secondary.default.hex}};
-@define-color success_bg_color {{colors.secondary_container.default.hex}};
-@define-color success_fg_color {{colors.on_secondary_container.default.hex}};
-@define-color view_bg_color {{colors.surface.default.hex}};
-@define-color view_fg_color @window_fg_color;
-@define-color warning_color {{colors.tertiary.default.hex}};
-@define-color warning_bg_color {{colors.tertiary_container.default.hex}};
-@define-color warning_fg_color {{colors.on_tertiary_container.default.hex}};
-@define-color window_bg_color {{colors.surface_dim.default.hex}};
-@define-color window_fg_color {{colors.on_surface.default.hex}};
+<* for name, value in colors *>
+@define-color {{name}} {{value.default.hex}};
+<* endfor *>
 
-:root {
-    /* Default colors, because Material Design works with surfaces, not colors. */
-    --accent-blue: #3584e4;
-    --accent-teal: #2190a4;
-    --accent-green: #3a944a;
-    --accent-yellow: #c88800;
-    --accent-orange: #ed5b00;
-    --accent-red: #e62d42;
-    --accent-pink: #d56199;
-    --accent-purple: #9141ac;
-    --accent-slate: #6f8396;
 
-    --accent-bg-color: @accent_bg_color;
-    --accent-fg-color: @accent_fg_color;
-    --destructive-bg-color: @destructive_bg_color;
-    --destructive-fg-color: @destructive_fg_color;
-    --success-bg-color: @success_bg_color;
-    --success-fg-color: @success_fg_color;
-    --warning-bg-color: @warning_bg_color;
-    --warning-fg-color: @warning_fg_color;
-    --error-bg-color: @error_bg_color;
-    --error-fg-color: @error_fg_color;
-    --window-bg-color: @window_bg_color;
-    --window-fg-color: @window_fg_color;
-    --view-bg-color: @view_bg_color;
-    --view-fg-color: @view_fg_color;
-    --headerbar-bg-color: @headerbar_bg_color;
-    --headerbar-fg-color: @headerbar_fg_color;
-    --headerbar-border-color: @headerbar_border_color;
-    --headerbar-backdrop-color: @headerbar_backdrop_color;
-    --headerbar-shade-color: @headerbar_shade_color;
-    --headerbar-darker-shade-color: @headerbar_darker_shade_color;
-    --sidebar-bg-color: @sidebar_bg_color;
-    --sidebar-fg-color: @sidebar_fg_color;
-    --sidebar-backdrop-color: @sidebar_backdrop_color;
-    --sidebar-border-color: @sidebar_border_color;
-    --sidebar-shade-color: @sidebar_shade_color;
-    --secondary-sidebar-bg-color: @secondary_sidebar_bg_color;
-    --secondary-sidebar-fg-color: @secondary_sidebar_fg_color;
-    --secondary-sidebar-backdrop-color: @secondary_sidebar_backdrop_color;
-    --secondary-sidebar-border-color: @secondary_sidebar_border_color;
-    --secondary-sidebar-shade-color: @secondary_sidebar_shade_color;
-    --card-bg-color: @card_bg_color;
-    --card-fg-color: @card_fg_color;
-    --card-shade-color: @card_shade_color;
-    --dialog-bg-color: @dialog_bg_color;
-    --dialog-fg-color: @dialog_fg_color;
-    --popover-bg-color: @popover_bg_color;
-    --popover-fg-color: @popover_fg_color;
-    --popover-shade-color: @popover_shade_color;
-    --thumbnail-bg-color: @thumbnail_bg_color;
-    --thumbnail-fg-color: @thumbnail_fg_color;
-    --shade-color: @shade_color;
-    --scrollbar-outline-color: @scrollbar_outline_color;
-}.navigation-sidebar {
-    background-color: {{colors.surface_container_low.default.hex}};
+/* ==================== Global Styles ==================== */
+
+* {
+  border-radius: 12px;
+  outline: none;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 10pt;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.placessidebar {
-    background-color: blue;
-    backdrop-filter: blur(100px);
-  }
-.navigation-sidebar {
-    background-color: transparent;
-    backdrop-filter: blur(100px);
+
+/* ==================== Windows ==================== */
+
+window {
+  background-color: rgba({{colors.background.default.red}},{{colors.background.default.green}},{{colors.background.default.blue}},0.85);
+  color: {{colors.on_background.default.hex}};
 }
-.top-bar {
-    background-color: alpha(@color0,0.1);
-    backdrop-filter: blur(100px);
-}  
-.sidebar-pane {
-    background: transparent;
-    backdrop-filter: blur(100px);
+
+window.csd {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.3);
+}
+
+window.solid-csd {
+  background-color: {{colors.surface.default.hex}};
+}
+
+
+/* ==================== Headers & Titlebars ==================== */
+
+headerbar,
+.titlebar {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.7);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  color: {{colors.on_surface.default.hex}};
+  border-bottom: 1px solid rgba({{colors.outline_variant.default.red}},{{colors.outline_variant.default.green}},{{colors.outline_variant.default.blue}},0.3);
+  padding: 8px 12px;
+  min-height: 46px;
+  box-shadow: 0 2px 8px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.1);
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.6);
+}
+
+
+/* ==================== Buttons ==================== */
+
+button {
+  background-color: rgba({{colors.primary_container.default.red}},{{colors.primary_container.default.green}},{{colors.primary_container.default.blue}},0.6);
+  backdrop-filter: blur(15px);
+  color: {{colors.on_primary_container.default.hex}};
+  border: 1px solid rgba({{colors.outline.default.red}},{{colors.outline.default.green}},{{colors.outline.default.blue}},0.2);
+  padding: 8px 16px;
+  margin: 4px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.1);
+}
+
+button:hover {
+  background-color: rgba({{colors.primary_container.default.red}},{{colors.primary_container.default.green}},{{colors.primary_container.default.blue}},0.8);
+  box-shadow: 0 4px 8px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.15);
+  transform: translateY(-1px);
+}
+
+button:active,
+button:checked {
+  background-color: {{colors.primary.default.hex}};
+  color: {{colors.on_primary.default.hex}};
+  box-shadow: 0 1px 2px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.2);
+  transform: translateY(0);
+}
+
+button:disabled {
+  background-color: rgba({{colors.surface_variant.default.red}},{{colors.surface_variant.default.green}},{{colors.surface_variant.default.blue}},0.3);
+  color: rgba({{colors.on_surface.default.red}},{{colors.on_surface.default.green}},{{colors.on_surface.default.blue}},0.4);
+  opacity: 0.5;
+}
+
+button.flat {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+button.flat:hover {
+  background-color: rgba({{colors.on_surface.default.red}},{{colors.on_surface.default.green}},{{colors.on_surface.default.blue}},0.08);
+}
+
+button.suggested-action {
+  background-color: rgba({{colors.primary.default.red}},{{colors.primary.default.green}},{{colors.primary.default.blue}},0.9);
+  color: {{colors.on_primary.default.hex}};
+}
+
+button.destructive-action {
+  background-color: rgba({{colors.error.default.red}},{{colors.error.default.green}},{{colors.error.default.blue}},0.9);
+  color: {{colors.on_error.default.hex}};
+}
+
+
+/* ==================== Entries & Text Fields ==================== */
+
+entry {
+  background-color: rgba({{colors.surface_variant.default.red}},{{colors.surface_variant.default.green}},{{colors.surface_variant.default.blue}},0.5);
+  backdrop-filter: blur(10px);
+  color: {{colors.on_surface_variant.default.hex}};
+  border: 1px solid rgba({{colors.outline.default.red}},{{colors.outline.default.green}},{{colors.outline.default.blue}},0.3);
+  padding: 10px 14px;
+  margin: 4px;
+  border-radius: 10px;
+  caret-color: {{colors.primary.default.hex}};
+}
+
+entry:focus {
+  background-color: rgba({{colors.surface_variant.default.red}},{{colors.surface_variant.default.green}},{{colors.surface_variant.default.blue}},0.7);
+  border-color: {{colors.primary.default.hex}};
+  box-shadow: 0 0 0 2px rgba({{colors.primary.default.red}},{{colors.primary.default.green}},{{colors.primary.default.blue}},0.2);
+}
+
+entry:disabled {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.3);
+  color: rgba({{colors.on_surface.default.red}},{{colors.on_surface.default.green}},{{colors.on_surface.default.blue}},0.4);
+}
+
+entry.error {
+  border-color: {{colors.error.default.hex}};
+}
+
+
+/* ==================== Text Views ==================== */
+
+textview,
+textview text {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.6);
+  backdrop-filter: blur(15px);
+  color: {{colors.on_surface.default.hex}};
+  border-radius: 10px;
+  padding: 12px;
+}
+
+textview:focus,
+textview text:focus {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.75);
+}
+
+
+/* ==================== Lists & Sidebars ==================== */
+
+list,
+listview {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.5);
+  backdrop-filter: blur(20px);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+list row,
+listview row {
+  background-color: transparent;
+  padding: 10px 12px;
+  margin: 2px 0;
+  border-radius: 8px;
+}
+
+list row:hover,
+listview row:hover {
+  background-color: rgba({{colors.on_surface.default.red}},{{colors.on_surface.default.green}},{{colors.on_surface.default.blue}},0.08);
+}
+
+list row:selected,
+listview row:selected {
+  background-color: rgba({{colors.primary_container.default.red}},{{colors.primary_container.default.green}},{{colors.primary_container.default.blue}},0.6);
+  color: {{colors.on_primary_container.default.hex}};
+}
+
+.sidebar {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.7);
+  backdrop-filter: blur(25px);
+  border-right: 1px solid rgba({{colors.outline_variant.default.red}},{{colors.outline_variant.default.green}},{{colors.outline_variant.default.blue}},0.2);
+  padding: 8px;
+}
+
+
+/* ==================== Menus & Popovers ==================== */
+
+menu,
+.menu,
+popover {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.85);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  color: {{colors.on_surface.default.hex}};
+  border: 1px solid rgba({{colors.outline.default.red}},{{colors.outline.default.green}},{{colors.outline.default.blue}},0.3);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 8px 24px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.2);
+}
+
+menuitem,
+modelbutton {
+  background-color: transparent;
+  padding: 8px 12px;
+  margin: 2px;
+  border-radius: 8px;
+}
+
+menuitem:hover,
+modelbutton:hover {
+  background-color: rgba({{colors.primary_container.default.red}},{{colors.primary_container.default.green}},{{colors.primary_container.default.blue}},0.5);
+}
+
+menuitem:disabled,
+modelbutton:disabled {
+  color: rgba({{colors.on_surface.default.red}},{{colors.on_surface.default.green}},{{colors.on_surface.default.blue}},0.4);
+}
+
+separator {
+  background-color: rgba({{colors.outline_variant.default.red}},{{colors.outline_variant.default.green}},{{colors.outline_variant.default.blue}},0.3);
+  min-height: 1px;
+  margin: 6px 0;
+}
+
+
+/* ==================== Notebooks & Tabs ==================== */
+
+notebook {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.6);
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+}
+
+notebook > header {
+  background-color: rgba({{colors.surface_variant.default.red}},{{colors.surface_variant.default.green}},{{colors.surface_variant.default.blue}},0.4);
+  backdrop-filter: blur(10px);
+  padding: 4px;
+  border-radius: 12px 12px 0 0;
+}
+
+notebook > header > tabs > tab {
+  background-color: transparent;
+  padding: 10px 20px;
+  margin: 2px;
+  border-radius: 8px;
+  color: {{colors.on_surface_variant.default.hex}};
+}
+
+notebook > header > tabs > tab:hover {
+  background-color: rgba({{colors.on_surface.default.red}},{{colors.on_surface.default.green}},{{colors.on_surface.default.blue}},0.08);
+}
+
+notebook > header > tabs > tab:checked {
+  background-color: rgba({{colors.primary_container.default.red}},{{colors.primary_container.default.green}},{{colors.primary_container.default.blue}},0.6);
+  color: {{colors.on_primary_container.default.hex}};
+}
+
+
+/* ==================== Scrollbars ==================== */
+
+scrollbar {
+  background-color: transparent;
+  border-radius: 12px;
+}
+
+scrollbar slider {
+  background-color: rgba({{colors.on_surface.default.red}},{{colors.on_surface.default.green}},{{colors.on_surface.default.blue}},0.3);
+  backdrop-filter: blur(5px);
+  border-radius: 10px;
+  min-width: 10px;
+  min-height: 10px;
+  margin: 2px;
+}
+
+scrollbar slider:hover {
+  background-color: rgba({{colors.on_surface.default.red}},{{colors.on_surface.default.green}},{{colors.on_surface.default.blue}},0.4);
+}
+
+scrollbar slider:active {
+  background-color: rgba({{colors.on_surface.default.red}},{{colors.on_surface.default.green}},{{colors.on_surface.default.blue}},0.5);
+}
+
+
+/* ==================== Progress Bars ==================== */
+
+progressbar {
+  background-color: rgba({{colors.surface_variant.default.red}},{{colors.surface_variant.default.green}},{{colors.surface_variant.default.blue}},0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  font-size: 9pt;
+}
+
+progressbar progress {
+  background-color: {{colors.primary.default.hex}};
+  border-radius: 10px;
+  min-height: 6px;
+}
+
+progressbar trough {
+  background-color: rgba({{colors.surface_variant.default.red}},{{colors.surface_variant.default.green}},{{colors.surface_variant.default.blue}},0.4);
+  border-radius: 10px;
+  min-height: 6px;
+}
+
+
+/* ==================== Switches ==================== */
+
+switch {
+  background-color: rgba({{colors.surface_variant.default.red}},{{colors.surface_variant.default.green}},{{colors.surface_variant.default.blue}},0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba({{colors.outline.default.red}},{{colors.outline.default.green}},{{colors.outline.default.blue}},0.3);
+  border-radius: 16px;
+  min-width: 44px;
+  min-height: 24px;
+}
+
+switch:checked {
+  background-color: rgba({{colors.primary.default.red}},{{colors.primary.default.green}},{{colors.primary.default.blue}},0.8);
+}
+
+switch slider {
+  background-color: {{colors.on_surface.default.hex}};
+  border-radius: 50%;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 3px;
+  box-shadow: 0 2px 4px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.2);
+}
+
+switch:checked slider {
+  background-color: {{colors.on_primary.default.hex}};
+}
+
+
+/* ==================== Check & Radio Buttons ==================== */
+
+checkbutton,
+radiobutton {
+  padding: 4px;
+}
+
+checkbutton check,
+radiobutton radio {
+  background-color: rgba({{colors.surface_variant.default.red}},{{colors.surface_variant.default.green}},{{colors.surface_variant.default.blue}},0.6);
+  backdrop-filter: blur(8px);
+  border: 2px solid {{colors.outline.default.hex}};
+  min-width: 18px;
+  min-height: 18px;
+}
+
+checkbutton check {
+  border-radius: 6px;
+}
+
+radiobutton radio {
+  border-radius: 50%;
+}
+
+checkbutton:checked check,
+radiobutton:checked radio {
+  background-color: {{colors.primary.default.hex}};
+  border-color: {{colors.primary.default.hex}};
+  color: {{colors.on_primary.default.hex}};
+}
+
+
+/* ==================== Tooltips ==================== */
+
+tooltip {
+  background-color: rgba({{colors.inverse_surface.default.red}},{{colors.inverse_surface.default.green}},{{colors.inverse_surface.default.blue}},0.95);
+  backdrop-filter: blur(20px);
+  color: {{colors.inverse_on_surface.default.hex}};
+  border: 1px solid rgba({{colors.outline.default.red}},{{colors.outline.default.green}},{{colors.outline.default.blue}},0.2);
+  border-radius: 8px;
+  padding: 6px 10px;
+  box-shadow: 0 4px 12px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.3);
+}
+
+
+/* ==================== Dialogs ==================== */
+
+dialog,
+.dialog {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.9);
+  backdrop-filter: blur(40px);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.4);
+  padding: 24px;
+}
+
+.dialog-vbox {
+  spacing: 16px;
+}
+
+.dialog-action-area {
+  padding-top: 16px;
+  spacing: 8px;
+}
+
+
+/* ==================== Spinners & Loading ==================== */
+
+spinner {
+  color: {{colors.primary.default.hex}};
+  opacity: 0.8;
+}
+
+
+/* ==================== Scale Sliders ==================== */
+
+scale {
+  padding: 8px;
+}
+
+scale trough {
+  background-color: rgba({{colors.surface_variant.default.red}},{{colors.surface_variant.default.green}},{{colors.surface_variant.default.blue}},0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  min-height: 6px;
+  min-width: 6px;
+}
+
+scale highlight {
+  background-color: {{colors.primary.default.hex}};
+  border-radius: 8px;
+}
+
+scale slider {
+  background-color: {{colors.primary.default.hex}};
+  border: 2px solid rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.8);
+  border-radius: 50%;
+  min-width: 18px;
+  min-height: 18px;
+  box-shadow: 0 2px 6px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.2);
+}
+
+scale slider:hover {
+  box-shadow: 0 3px 8px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.3);
+  transform: scale(1.1);
+}
+
+
+/* ==================== Level Bars ==================== */
+
+levelbar trough {
+  background-color: rgba({{colors.surface_variant.default.red}},{{colors.surface_variant.default.green}},{{colors.surface_variant.default.blue}},0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+levelbar block {
+  background-color: {{colors.primary.default.hex}};
+  border-radius: 6px;
+  min-height: 6px;
+}
+
+levelbar block.low {
+  background-color: {{colors.error.default.hex}};
+}
+
+levelbar block.high {
+  background-color: {{colors.primary.default.hex}};
+}
+
+levelbar block.full {
+  background-color: {{colors.tertiary.default.hex}};
+}
+
+
+/* ==================== Special Effects ==================== */
+
+.card {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba({{colors.outline_variant.default.red}},{{colors.outline_variant.default.green}},{{colors.outline_variant.default.blue}},0.2);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.1);
+}
+
+.elevated {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.85);
+  backdrop-filter: blur(30px);
+  box-shadow: 0 8px 24px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.2);
+}
+
+.frosted {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.6);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+}
+
+
+/* ==================== Backdrop States ==================== */
+
+*:backdrop {
+  opacity: 0.85;
+}
+
+window:backdrop {
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.7);
 }

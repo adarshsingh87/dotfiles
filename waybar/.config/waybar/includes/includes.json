@@ -44,9 +44,6 @@
         "/home/nokia3310/.local/share/waybar/modules/group-volumecontrol.jsonc",
         "/home/nokia3310/.local/share/waybar/modules/hyprland-language.jsonc",
         "/home/nokia3310/.local/share/waybar/modules/hyprland-window.jsonc",
-        "/home/nokia3310/.local/share/waybar/modules/hyprland-workspaces#kanji.jsonc",
-        "/home/nokia3310/.local/share/waybar/modules/hyprland-workspaces#roman.jsonc",
-        "/home/nokia3310/.local/share/waybar/modules/hyprland-workspaces.jsonc",
         "/home/nokia3310/.local/share/waybar/modules/idle_inhibitor.jsonc",
         "/home/nokia3310/.local/share/waybar/modules/image#profile.jsonc",
         "/home/nokia3310/.local/share/waybar/modules/image#wallpaper.jsonc",
@@ -63,8 +60,11 @@
         "/home/nokia3310/.local/share/waybar/modules/tray.jsonc",
         "/home/nokia3310/.local/share/waybar/modules/wlr-taskbar#windows.jsonc",
         "/home/nokia3310/.local/share/waybar/modules/wlr-taskbar.jsonc",
-        "/home/nokia3310/.local/share/waybar/modules/clock.jsonc",
-        "/home/nokia3310/.local/share/waybar/modules/minhypr.jsonc"
+        "/home/nokia3310/.local/share/waybar/modules/minhypr.jsonc",
+        "/home/nokia3310/.local/share/waybar/modules/hyprland-workspaces.jsonc",
+        "/home/nokia3310/.local/share/waybar/modules/hyprland-workspaces#roman.jsonc",
+        "/home/nokia3310/.local/share/waybar/modules/hyprland-workspaces#kanji.jsonc",
+        "/home/nokia3310/.local/share/waybar/modules/clock.jsonc"
     ],
     "image#wallpaper": {
         "size": 30,
