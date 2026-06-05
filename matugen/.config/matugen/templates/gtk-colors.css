@@ -44,8 +44,8 @@ headerbar,
   -webkit-backdrop-filter: blur(30px);
   color: {{colors.on_surface.default.hex}};
   border-bottom: 1px solid rgba({{colors.outline_variant.default.red}},{{colors.outline_variant.default.green}},{{colors.outline_variant.default.blue}},0.3);
-  padding: 8px 12px;
-  min-height: 46px;
+  padding: 2px 6px;
+  min-height: 32px;
   box-shadow: 0 2px 8px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.1);
 }
 
@@ -62,8 +62,8 @@ button {
   backdrop-filter: blur(15px);
   color: {{colors.on_primary_container.default.hex}};
   border: 1px solid rgba({{colors.outline.default.red}},{{colors.outline.default.green}},{{colors.outline.default.blue}},0.2);
-  padding: 8px 16px;
-  margin: 4px;
+  padding: 4px 12px;
+  margin: 2px;
   border-radius: 10px;
   box-shadow: 0 2px 4px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.1);
 }
@@ -116,8 +116,8 @@ entry {
   backdrop-filter: blur(10px);
   color: {{colors.on_surface_variant.default.hex}};
   border: 1px solid rgba({{colors.outline.default.red}},{{colors.outline.default.green}},{{colors.outline.default.blue}},0.3);
-  padding: 10px 14px;
-  margin: 4px;
+  padding: 6px 10px;
+  margin: 2px;
   border-radius: 10px;
   caret-color: {{colors.primary.default.hex}};
 }
@@ -146,7 +146,7 @@ textview text {
   backdrop-filter: blur(15px);
   color: {{colors.on_surface.default.hex}};
   border-radius: 10px;
-  padding: 12px;
+  padding: 8px;
 }
 
 textview:focus,
@@ -162,14 +162,14 @@ listview {
   background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.5);
   backdrop-filter: blur(20px);
   border-radius: 12px;
-  padding: 6px;
+  padding: 4px;
 }
 
 list row,
 listview row {
   background-color: transparent;
-  padding: 10px 12px;
-  margin: 2px 0;
+  padding: 6px 8px;
+  margin: 1px 0;
   border-radius: 8px;
 }
 
@@ -188,7 +188,7 @@ listview row:selected {
   background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.7);
   backdrop-filter: blur(25px);
   border-right: 1px solid rgba({{colors.outline_variant.default.red}},{{colors.outline_variant.default.green}},{{colors.outline_variant.default.blue}},0.2);
-  padding: 8px;
+  padding: 4px;
 }
 
 
@@ -203,15 +203,15 @@ popover {
   color: {{colors.on_surface.default.hex}};
   border: 1px solid rgba({{colors.outline.default.red}},{{colors.outline.default.green}},{{colors.outline.default.blue}},0.3);
   border-radius: 12px;
-  padding: 8px;
+  padding: 4px;
   box-shadow: 0 8px 24px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.2);
 }
 
 menuitem,
 modelbutton {
   background-color: transparent;
-  padding: 8px 12px;
-  margin: 2px;
+  padding: 6px 10px;
+  margin: 1px;
   border-radius: 8px;
 }
 
@@ -249,8 +249,8 @@ notebook > header {
 
 notebook > header > tabs > tab {
   background-color: transparent;
-  padding: 10px 20px;
-  margin: 2px;
+  padding: 6px 14px;
+  margin: 1px;
   border-radius: 8px;
   color: {{colors.on_surface_variant.default.hex}};
 }
@@ -394,16 +394,16 @@ dialog,
   backdrop-filter: blur(40px);
   border-radius: 16px;
   box-shadow: 0 16px 48px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.4);
-  padding: 24px;
+  padding: 16px;
 }
 
 .dialog-vbox {
-  spacing: 16px;
+  spacing: 12px;
 }
 
 .dialog-action-area {
-  padding-top: 16px;
-  spacing: 8px;
+  padding-top: 12px;
+  spacing: 6px;
 }
 
 
@@ -418,7 +418,7 @@ spinner {
 /* ==================== Scale Sliders ==================== */
 
 scale {
-  padding: 8px;
+  padding: 4px;
 }
 
 scale trough {
@@ -484,7 +484,7 @@ levelbar block.full {
   backdrop-filter: blur(20px);
   border: 1px solid rgba({{colors.outline_variant.default.red}},{{colors.outline_variant.default.green}},{{colors.outline_variant.default.blue}},0.2);
   border-radius: 14px;
-  padding: 16px;
+  padding: 12px;
   box-shadow: 0 4px 16px rgba({{colors.shadow.default.red}},{{colors.shadow.default.green}},{{colors.shadow.default.blue}},0.1);
 }
 
