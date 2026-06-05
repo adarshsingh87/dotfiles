@@ -1,5 +1,4 @@
 # source the theme
-# config-file = ./themes/Matugen
 
 font-family = "Monaspace Radon NF"
 font-feature = "+dlig"
@@ -8,16 +7,17 @@ font-feature = "+calt"
 font-feature = "ss01"
 font-feature = "ss02"
 font-feature = "ss03"
-background-opacity = 0.55
 working-directory = home
 custom-shader = ./glow.glsl
 font-size = 12
-theme = Rose Pine
+theme = TokyoNight Storm
 
 # palette = 1=#e78284
 # palette = 2=#a6d189
 # palette = 9=#e67172
 # palette = 10=#8ec772
-#
+
 cursor-style = block_hollow
 cursor-style-blink = true
+config-file = ./themes/Matugen
+background-opacity = 0.1
