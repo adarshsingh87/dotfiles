@@ -504,9 +504,9 @@ levelbar block.full {
 /* ==================== Backdrop States ==================== */
 
 *:backdrop {
-  opacity: 0.85;
+  opacity: 1;
 }
 
 window:backdrop {
-  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.7);
+  background-color: rgba({{colors.surface.default.red}},{{colors.surface.default.green}},{{colors.surface.default.blue}},0.75);
 }
