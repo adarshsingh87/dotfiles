@@ -45,12 +45,12 @@
 /* ==================== Windows ==================== */
 
 window {
-  background-color: rgba(var(--background-rgb), 0.85);
+  background-color: rgba(var(--background-rgb), 0.55);
   color: var(--on-background);
 }
 
 window.csd {
-  background-color: rgba(var(--surface-rgb), 0.75);
+  background-color: rgba(var(--surface-rgb), 0.55);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 8px 32px rgba(var(--shadow-rgb), 0.3);
