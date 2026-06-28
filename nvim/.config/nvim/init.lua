@@ -24,7 +24,13 @@ vim.cmd 'command W w'
 vim.opt.mouse = 'a'
 vim.opt.incsearch = true
 vim.opt.updatetime = 50
+vim.opt.autoindent = true
 vim.opt.smartindent = true
+vim.opt.expandtab = true
+vim.opt.shiftwidth = 2
+vim.opt.softtabstop = 2
+vim.opt.tabstop = 2
+vim.cmd('filetype plugin indent on')
 vim.opt.colorcolumn = '120'
 -- relativenumber
 vim.cmd 'set relativenumber'
@@ -45,9 +51,6 @@ vim.opt.undofile = true
 -- Case-insensitive searching UNLESS \C or capital in search
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
--- smart intdent to proprerly indent.
-vim.opt.smartindent = true
-
 -- Keep signcolumn on by default
 vim.opt.signcolumn = 'yes'
 
@@ -64,7 +67,6 @@ vim.opt.splitbelow = true
 --  and :help 'listchars'
 vim.opt.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
-vim.cmd 'set tabstop=2'
 -- Preview substitutions live, as you type!
 vim.opt.inccommand = 'split'
 
@@ -759,7 +761,7 @@ require('lazy').setup({
         -- Autoinstall languages that are not installed
         auto_install = true,
         highlight = { enable = true },
-        indent = { enable = true },
+        indent = { enable = false },
       }
 
       -- There are additional nvim-treesitter modules that you can use to interact
