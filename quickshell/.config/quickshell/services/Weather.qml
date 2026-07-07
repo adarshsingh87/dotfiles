@@ -81,13 +81,14 @@ Singleton {
     }
 
     function getData() {
-        let command = "curl -s wttr.in";
+        let command = "curl -s wttr.in/HSR+Layout";
 
-        if ((root.location.lat && root.location.lon)) {
-            command += `/${root.location.lat},${root.location.lon}`;
-        } else {
-            command += `/${formatCityName(root.city)}`;
-        }
+        
+        // if ((root.location.lat && root.location.lon)) {
+        //     command += `/${root.location.lat},${root.location.lon}`;
+        // } else {
+        //     command += `/${formatCityName(root.city)}`;
+        // }
 
         // format as json
         command += "?format=j1";
