@@ -1,5 +1,5 @@
 {
-    "closeOnFocusLoss": true,
+    "closeOnFocusLoss": false,
     "considerPreedit": true,
     "faviconService": "twenty",
     "font": {
@@ -14,7 +14,7 @@
     },
     "theme": {
         "iconTheme": "Bibata-Modern-Ice",
-        "name": "tokyo-night"
+        "name": "matugen"
     },
     "window": {
         "csd": true,

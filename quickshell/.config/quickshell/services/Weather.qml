@@ -81,7 +81,7 @@ Singleton {
     }
 
     function getData() {
-        let command = "curl -s wttr.in/HSR+Layout";
+        let command = "curl -s wttr.in/$(curl -s ip-api.com/json | jq .lat),$(curl -s ip-api.com/json | jq .lon)";
 
         
         // if ((root.location.lat && root.location.lon)) {
