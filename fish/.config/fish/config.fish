@@ -50,3 +50,10 @@ function __zoxide_cd_internal --description 'Internal cd for zoxide (fish 4 embe
 end
 
 zoxide init fish | source
+
+# opencode
+fish_add_path /home/nokia3310/.opencode/bin
+
+# >>> grok installer >>>
+fish_add_path $HOME/.grok/bin
+# <<< grok installer <<<
