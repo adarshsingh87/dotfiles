@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
 import Qt5Compat.GraphicalEffects
+import qs.modules.common.functions
 
 Item {
     id: root
@@ -37,7 +38,7 @@ Item {
             let hovered = background.effectiveHovered
             let opHovered = Config.options.bar.shimmer ? Config.options.bar.shimmer.bgOpacityHovered : 0.45
             let opNormal = Config.options.bar.shimmer ? Config.options.bar.shimmer.bgOpacityNormal : 0.35
-            return Qt.rgba(0, 0, 0, hovered ? opHovered : opNormal)
+            return ColorUtils.transparentize(Appearance.colors.colOutlineVariant,hovered ? opHovered : opNormal ) 
         }
         radius: Appearance.rounding.small
         border.width: 1
