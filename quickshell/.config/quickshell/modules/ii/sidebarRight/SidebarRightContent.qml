@@ -28,6 +28,7 @@ Item {
     property bool showNightLightDialog: false
     property bool showWifiDialog: false
     property bool editMode: false
+    property alias blurItem: sidebarRightBackground
 
     Connections {
         target: GlobalStates
