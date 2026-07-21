@@ -16,6 +16,13 @@ Item { // Bar content region
     property var brightnessMonitor: Brightness.getMonitorForScreen(screen)
     property real useShortenedForm: (Appearance.sizes.barHellaShortenScreenWidthThreshold >= screen?.width) ? 2 : (Appearance.sizes.barShortenScreenWidthThreshold >= screen?.width) ? 1 : 0
     readonly property int centerSideModuleWidth: (useShortenedForm == 2) ? Appearance.sizes.barCenterSideModuleWidthHellaShortened : (useShortenedForm == 1) ? Appearance.sizes.barCenterSideModuleWidthShortened : Appearance.sizes.barCenterSideModuleWidth
+    property alias barGroupActiveWindowBlur: barGroupActiveWindow.blurItem
+    property alias leftCenterGroupBlur: leftCenterGroup.blurItem
+    property alias middleCenterGroupBlur: middleCenterGroup.blurItem
+    property alias rightCenterGroupContentBlur: rightCenterGroupContent.blurItem
+    property alias barGroupIndicatorsBlur: barGroupIndicators.blurItem
+    property alias barGroupSysTrayBlur: barGroupSysTray.blurItem
+    property Item barGroupWeatherBlur: barGroupWeatherLoader.item?.blurItem ?? null
 
     component VerticalBarSeparator: Rectangle {
         Layout.topMargin: Appearance.sizes.baseBarHeight / 3
@@ -95,6 +102,7 @@ Item { // Bar content region
 
             // Active window in its own BarGroup
             BarGroup {
+                id: barGroupActiveWindow
                 Layout.alignment: Qt.AlignVCenter
                 Layout.leftMargin: Appearance.rounding.screenRounding
                 Layout.fillHeight: true
@@ -229,6 +237,7 @@ Item { // Bar content region
 
             // Wifi/BT/indicators in their own BarGroup
             BarGroup {
+                id: barGroupIndicators
                 Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
                 Layout.rightMargin: Appearance.rounding.screenRounding
 
@@ -324,6 +333,7 @@ Item { // Bar content region
 
             // SysTray in its own BarGroup
             BarGroup {
+                id: barGroupSysTray
                 visible: root.useShortenedForm === 0
                 Layout.fillHeight: true
 
@@ -341,10 +351,12 @@ Item { // Bar content region
 
             // Weather in its own BarGroup (already wrapped)
             Loader {
+                id: barGroupWeatherLoader
                 Layout.leftMargin: 4
                 active: Config.options.bar.weather.enable
 
                 sourceComponent: BarGroup {
+                    id: barGroupWeather
                     WeatherBar {}
                 }
             }

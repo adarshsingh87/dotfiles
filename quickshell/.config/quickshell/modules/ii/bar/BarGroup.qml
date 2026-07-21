@@ -13,6 +13,7 @@ Item {
     implicitHeight: vertical ? (gridLayout.implicitHeight + padding * 2) : Appearance.sizes.baseBarHeight
     default property alias items: gridLayout.children
     property bool externalHovered: false
+    property alias blurItem: background
 
     onExternalHoveredChanged: {
         if (externalHovered) {

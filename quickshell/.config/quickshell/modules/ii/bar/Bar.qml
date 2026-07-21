@@ -60,6 +60,17 @@ Scope {
                 mask: Region {
                     item: hoverMaskRegion
                 }
+                BackgroundEffect.blurRegion: Region {
+                    regions: [
+                        Region { item: barContent.barGroupActiveWindowBlur; radius: Appearance.rounding.small },
+                        Region { item: barContent.leftCenterGroupBlur; radius: Appearance.rounding.small },
+                        Region { item: barContent.middleCenterGroupBlur; radius: Appearance.rounding.small },
+                        Region { item: barContent.rightCenterGroupContentBlur; radius: Appearance.rounding.small },
+                        Region { item: barContent.barGroupIndicatorsBlur; radius: Appearance.rounding.small },
+                        Region { item: barContent.barGroupSysTrayBlur; radius: Appearance.rounding.small },
+                        Region { item: barContent.barGroupWeatherBlur; radius: Appearance.rounding.small },
+                    ]
+                }
                 color: "transparent" 
                 // Positioning
                 anchors {
