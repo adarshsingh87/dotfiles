@@ -54,6 +54,11 @@ LazyLoader {
         WlrLayershell.namespace: "quickshell:popup"
         WlrLayershell.layer: WlrLayer.Overlay
 
+        BackgroundEffect.blurRegion: Region {
+            item: popupBackground
+            radius: popupBackground.radius
+        }
+
         StyledRectangularShadow {
             target: popupBackground
         }
@@ -70,12 +75,12 @@ LazyLoader {
             }
             implicitWidth: root.contentItem.implicitWidth + margin * 2
             implicitHeight: root.contentItem.implicitHeight + margin * 2
-            color: Appearance.m3colors.m3surfaceContainer
+            color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainer, 0.75)
             radius: Appearance.rounding.small
             children: [root.contentItem]
 
             border.width: 1
-            border.color: Appearance.colors.colLayer0Border
+            border.color: ColorUtils.transparentize(Appearance.colors.colLayer0Border, 0.3)
         }
     }
 }
