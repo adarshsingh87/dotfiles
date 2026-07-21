@@ -240,6 +240,7 @@ Item { // Bar content region
                 id: barGroupIndicators
                 Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
                 Layout.rightMargin: Appearance.rounding.screenRounding
+                toggled: GlobalStates.sidebarRightOpen
 
                 RippleButton {
                     id: rightSidebarButton
@@ -251,15 +252,11 @@ Item { // Bar content region
                     colBackground: ColorUtils.transparentize(Appearance.colors.colLayer1Hover, 1)
                     colBackgroundHover: Appearance.colors.colLayer1Hover
                     colRipple: Appearance.colors.colLayer1Active
-                    colBackgroundToggled: Appearance.colors.colSecondaryContainer
-                    colBackgroundToggledHover: Appearance.colors.colSecondaryContainerHover
-                    colRippleToggled: Appearance.colors.colSecondaryContainerActive
+                    colBackgroundToggled: ColorUtils.transparentize(Appearance.colors.colLayer1Hover, 1)
+                    colBackgroundToggledHover: Appearance.colors.colLayer1Hover
+                    colRippleToggled: Appearance.colors.colLayer1Active
                     toggled: GlobalStates.sidebarRightOpen
-                    property color colText: toggled ? Appearance.m3colors.m3onSecondaryContainer : Appearance.colors.colOnLayer0
-
-                    Behavior on colText {
-                        animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
-                    }
+                    property color colText: Appearance.colors.colOnLayer0
 
                     onPressed: {
                         GlobalStates.sidebarRightOpen = !GlobalStates.sidebarRightOpen;

@@ -13,6 +13,7 @@ Item {
     implicitHeight: vertical ? (gridLayout.implicitHeight + padding * 2) : Appearance.sizes.baseBarHeight
     default property alias items: gridLayout.children
     property bool externalHovered: false
+    property bool toggled: false
     property alias blurItem: background
 
     onExternalHoveredChanged: {
@@ -27,7 +28,7 @@ Item {
     
     Rectangle {
         id: background
-        property bool effectiveHovered: hoverHandler.hovered || root.externalHovered
+        property bool effectiveHovered: hoverHandler.hovered || root.externalHovered || root.toggled
         anchors {
             fill: parent
             topMargin: root.vertical ? 0 : 4
