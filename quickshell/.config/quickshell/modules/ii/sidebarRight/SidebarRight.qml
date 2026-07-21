@@ -21,6 +21,8 @@ Scope {
 
         exclusiveZone: 0
         implicitWidth: sidebarWidth
+        BackgroundEffect.blurRegion: Region { item: panelWindow.contentItem }
+
         WlrLayershell.namespace: "quickshell:sidebarRight"
         WlrLayershell.keyboardFocus: GlobalStates.sidebarRightOpen ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
         color: "transparent"

@@ -60,7 +60,7 @@ Scope {
                 mask: Region {
                     item: hoverMaskRegion
                 }
-                color: "transparent"
+                color: "transparent" 
                 // Positioning
                 anchors {
                     top: !Config.options.bar.bottom
