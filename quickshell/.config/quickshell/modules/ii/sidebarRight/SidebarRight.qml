@@ -23,6 +23,7 @@ Scope {
         implicitWidth: sidebarWidth
         BackgroundEffect.blurRegion: Region { 
             item: sidebarContentLoader.item?.blurItem 
+            radius: Appearance.rounding.screenRounding - Appearance.sizes.hyprlandGapsOut + 1
         }
 
         WlrLayershell.namespace: "quickshell:sidebarRight"

@@ -5,6 +5,7 @@ import qs.modules.common.widgets
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import Qt5Compat.GraphicalEffects
 import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Hyprland
@@ -58,6 +59,14 @@ Item {
         border.width: 1
         border.color: Appearance.colors.colLayer0Border
         radius: Appearance.rounding.screenRounding - Appearance.sizes.hyprlandGapsOut + 1
+        layer.enabled: true
+        layer.effect: OpacityMask {
+            maskSource: Rectangle {
+                width: sidebarRightBackground.width
+                height: sidebarRightBackground.height
+                radius: sidebarRightBackground.radius
+            }
+        }
 
         ColumnLayout {
             anchors.fill: parent
