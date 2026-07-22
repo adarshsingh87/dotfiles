@@ -23,7 +23,7 @@ AbstractBackgroundWidget {
         id: backgroundShape
         anchors.fill: parent
         shape: MaterialShape.Shape.Pill
-        color: Appearance.colors.colPrimaryContainer
+        color: 'transparent'
         implicitSize: 200
 
         StyledText {

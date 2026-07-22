@@ -27,7 +27,9 @@
   "launcher_window": {
     "opacity": 0.35,
     "client_side_decorations": {
-      "enabled": false
+      "enabled": true,
+      "rounding": 15,
+      "border_width": 1
     },
     "dim_around": false,
     "blur": {
