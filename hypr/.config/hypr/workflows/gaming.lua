@@ -23,7 +23,7 @@ hl.config({
         },
         blur = {
             enabled = 0,
-            xray = 1,
+            xray = 0,
         },
         rounding = 0,
         active_opacity = 1,

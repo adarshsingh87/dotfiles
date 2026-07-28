@@ -1,9 +1,9 @@
 
-    @define-color background #1a110f;
+    @define-color background #101417;
 
-    @define-color blue #b8c4ff;
+    @define-color blue #9ccbfb;
 
-    @define-color blue_container #374379;
+    @define-color blue_container #114a73;
 
     @define-color blue_source #89b4fa;
 
@@ -13,109 +13,109 @@
 
     @define-color error_container #93000a;
 
-    @define-color green #b1d18a;
+    @define-color green #91d5ad;
 
-    @define-color green_container #354e16;
+    @define-color green_container #035233;
 
     @define-color green_source #a6e3a1;
 
     @define-color green_value #a6e3a1;
 
-    @define-color inverse_on_surface #392e2b;
+    @define-color inverse_on_surface #2d3135;
 
-    @define-color inverse_primary #8f4c36;
+    @define-color inverse_primary #216487;
 
-    @define-color inverse_surface #f1dfda;
+    @define-color inverse_surface #dfe3e7;
 
-    @define-color on_background #f1dfda;
+    @define-color on_background #dfe3e7;
 
-    @define-color on_blue #1f2c61;
+    @define-color on_blue #003354;
 
-    @define-color on_blue_container #dde1ff;
+    @define-color on_blue_container #cfe5ff;
 
     @define-color on_error #690005;
 
     @define-color on_error_container #ffdad6;
 
-    @define-color on_green #1f3701;
+    @define-color on_green #003822;
 
-    @define-color on_green_container #cdeda3;
+    @define-color on_green_container #acf2c8;
 
-    @define-color on_orange #542105;
+    @define-color on_orange #55200d;
 
-    @define-color on_orange_container #ffdbcc;
+    @define-color on_orange_container #ffdbd0;
 
-    @define-color on_primary #55200d;
+    @define-color on_primary #00344b;
 
-    @define-color on_primary_container #ffdbd0;
+    @define-color on_primary_container #c6e7ff;
 
-    @define-color on_primary_fixed #390b00;
+    @define-color on_primary_fixed #001e2d;
 
-    @define-color on_primary_fixed_variant #723521;
+    @define-color on_primary_fixed_variant #004c6b;
 
-    @define-color on_purple #462152;
+    @define-color on_purple #30285f;
 
-    @define-color on_purple_container #fad7ff;
+    @define-color on_purple_container #e5deff;
 
-    @define-color on_red #561d20;
+    @define-color on_red #511d3d;
 
-    @define-color on_red_container #ffdad9;
+    @define-color on_red_container #ffd8ea;
 
-    @define-color on_secondary #442a21;
+    @define-color on_secondary #21323e;
 
-    @define-color on_secondary_container #ffdbd0;
+    @define-color on_secondary_container #d2e5f4;
 
-    @define-color on_secondary_fixed #2c160e;
+    @define-color on_secondary_fixed #0b1d28;
 
-    @define-color on_secondary_fixed_variant #5d4036;
+    @define-color on_secondary_fixed_variant #374955;
 
-    @define-color on_surface #f1dfda;
+    @define-color on_surface #dfe3e7;
 
-    @define-color on_surface_variant #d8c2bc;
+    @define-color on_surface_variant #c1c7ce;
 
-    @define-color on_tertiary #3a3005;
+    @define-color on_tertiary #332b4b;
 
-    @define-color on_tertiary_container #f4e2a7;
+    @define-color on_tertiary_container #e8ddff;
 
-    @define-color on_tertiary_fixed #221b00;
+    @define-color on_tertiary_fixed #1e1635;
 
-    @define-color on_tertiary_fixed_variant #52461a;
+    @define-color on_tertiary_fixed_variant #4a4263;
 
-    @define-color on_yellow #452b00;
+    @define-color on_yellow #373100;
 
-    @define-color on_yellow_container #ffddb3;
+    @define-color on_yellow_container #f1e48a;
 
-    @define-color orange #ffb695;
+    @define-color orange #ffb59d;
 
-    @define-color orange_container #713619;
+    @define-color orange_container #723520;
 
     @define-color orange_source #fab387;
 
     @define-color orange_value #fab387;
 
-    @define-color outline #a08d87;
+    @define-color outline #8b9198;
 
-    @define-color outline_variant #53433f;
+    @define-color outline_variant #41484d;
 
-    @define-color primary #ffb59d;
+    @define-color primary #92cef5;
 
-    @define-color primary_container #723521;
+    @define-color primary_container #004c6b;
 
-    @define-color primary_fixed #ffdbd0;
+    @define-color primary_fixed #c6e7ff;
 
-    @define-color primary_fixed_dim #ffb59d;
+    @define-color primary_fixed_dim #92cef5;
 
-    @define-color purple #e6b6f1;
+    @define-color purple #c9bfff;
 
-    @define-color purple_container #5e386a;
+    @define-color purple_container #473f77;
 
     @define-color purple_source #cba6f7;
 
     @define-color purple_value #cba6f7;
 
-    @define-color red #ffb3b3;
+    @define-color red #fbb0d8;
 
-    @define-color red_container #733335;
+    @define-color red_container #6c3455;
 
     @define-color red_source #f38ba8;
 
@@ -123,49 +123,49 @@
 
     @define-color scrim #000000;
 
-    @define-color secondary #e7bdb1;
+    @define-color secondary #b6c9d8;
 
-    @define-color secondary_container #5d4036;
+    @define-color secondary_container #374955;
 
-    @define-color secondary_fixed #ffdbd0;
+    @define-color secondary_fixed #d2e5f4;
 
-    @define-color secondary_fixed_dim #e7bdb1;
+    @define-color secondary_fixed_dim #b6c9d8;
 
     @define-color shadow #000000;
 
-    @define-color source_color #c9532a;
+    @define-color source_color #5a778b;
 
-    @define-color surface #1a110f;
+    @define-color surface #101417;
 
-    @define-color surface_bright #423733;
+    @define-color surface_bright #353a3d;
 
-    @define-color surface_container #271d1b;
+    @define-color surface_container #1c2024;
 
-    @define-color surface_container_high #322825;
+    @define-color surface_container_high #262a2e;
 
-    @define-color surface_container_highest #3d322f;
+    @define-color surface_container_highest #313539;
 
-    @define-color surface_container_low #231917;
+    @define-color surface_container_low #181c1f;
 
-    @define-color surface_container_lowest #140c0a;
+    @define-color surface_container_lowest #0a0f12;
 
-    @define-color surface_dim #1a110f;
+    @define-color surface_dim #101417;
 
-    @define-color surface_tint #ffb59d;
+    @define-color surface_tint #92cef5;
 
-    @define-color surface_variant #53433f;
+    @define-color surface_variant #41484d;
 
-    @define-color tertiary #d7c68d;
+    @define-color tertiary #ccc1e9;
 
-    @define-color tertiary_container #52461a;
+    @define-color tertiary_container #4a4263;
 
-    @define-color tertiary_fixed #f4e2a7;
+    @define-color tertiary_fixed #e8ddff;
 
-    @define-color tertiary_fixed_dim #d7c68d;
+    @define-color tertiary_fixed_dim #ccc1e9;
 
-    @define-color yellow #f5bd6f;
+    @define-color yellow #d5c871;
 
-    @define-color yellow_container #633f00;
+    @define-color yellow_container #4f4700;
 
     @define-color yellow_source #f9e2af;
 
