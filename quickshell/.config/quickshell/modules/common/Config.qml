@@ -286,8 +286,8 @@ Singleton {
                     property int duration: 600
                     property real width: 0.55
                     property int fadeDuration: 200
-                    property real bgOpacityNormal: 0.35
-                    property real bgOpacityHovered: 0.45
+                    property real bgOpacityNormal: 0.15
+                    property real bgOpacityHovered: 0.25
                 }
                 property JsonObject indicators: JsonObject {
                     property JsonObject notifications: JsonObject {

@@ -38,8 +38,8 @@ Item {
         }
         color: {
             let hovered = background.effectiveHovered
-            let opHovered = Config.options.bar.shimmer ? Config.options.bar.shimmer.bgOpacityHovered : 0.45
-            let opNormal = Config.options.bar.shimmer ? Config.options.bar.shimmer.bgOpacityNormal : 0.35
+            let opHovered = Config.options.bar.shimmer ? Config.options.bar.shimmer.bgOpacityHovered : 0.25
+            let opNormal = Config.options.bar.shimmer ? Config.options.bar.shimmer.bgOpacityNormal : 0.15
             return ColorUtils.transparentize(Appearance.colors.colOutlineVariant,hovered ? opHovered : opNormal ) 
         }
         radius: Appearance.rounding.small

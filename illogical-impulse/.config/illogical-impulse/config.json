@@ -159,8 +159,8 @@
     },
     "screenList": [],
     "shimmer": {
-      "bgOpacityHovered": 0.5278690912117177,
-      "bgOpacityNormal": 0.3666569573901465,
+      "bgOpacityHovered": 0.25,
+      "bgOpacityNormal": 0.15,
       "duration": 500,
       "fadeDuration": 200,
       "opacity": 0.40528910427807485,
