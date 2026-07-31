@@ -108,4 +108,25 @@ Singleton {
         
         return processedBody
     }
+
+    /**
+     * Find the default action for a notification according to freedesktop spec.
+     * Returns the action with identifier "default" if present, otherwise the first action.
+     * @param { Array } actions - Array of notification actions
+     * @returns { Object | null } The default action object or null if no actions
+     */
+    function getDefaultAction(actions) {
+        if (!actions || actions.length === 0) {
+            return null;
+        }
+        
+        // Look for the "default" action per freedesktop spec
+        const defaultAction = actions.find(action => action.identifier === "default");
+        if (defaultAction) {
+            return defaultAction;
+        }
+        
+        // Fallback to first action
+        return actions[0];
+    }
 }

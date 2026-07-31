@@ -74,9 +74,9 @@ Item { // Notification item area
             if (mouse.button === Qt.MiddleButton) {
                 root.destroyWithAnimation();
             } else if (mouse.button === Qt.LeftButton) {
-                const tempModel = notificationObject.actions[0]
-                if(tempModel && tempModel.identifier) {
-                    Notifications.attemptInvokeAction(notificationObject.notificationId, tempModel.identifier);
+                const defaultAction = NotificationUtils.getDefaultAction(notificationObject.actions)
+                if (defaultAction && defaultAction.identifier) {
+                    Notifications.attemptInvokeAction(notificationObject.notificationId, defaultAction.identifier);
                 } else {
                     root.destroyWithAnimation();
                 }
