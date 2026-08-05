@@ -2,11 +2,11 @@
 
 baseDir=~/dotfiles/hyde/.config/hyde/themes/Crimson\ Blade/wallpapers
 
-wallpaper=$(ls "$baseDir" | shuf -n 1)
+wallpaper=$(find "$baseDir" -maxdepth 1 -type f | shuf -n1)
 
 echo "$wallpaper"
 
-wallpaperPath="$baseDir/$wallpaper"
+wallpaperPath="$wallpaper"
 
 rm ~/dotfiles/hyde/.config/hyde/themes/Crimson\ Blade/wall.set
 ln -s "$wallpaperPath" ~/dotfiles/hyde/.config/hyde/themes/Crimson\ Blade/wall.set

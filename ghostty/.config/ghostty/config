@@ -21,3 +21,4 @@ cursor-style = block_hollow
 cursor-style-blink = true
 config-file = ./themes/Matugen
 background-opacity = 0.1
+quit-after-last-window-closed = false
