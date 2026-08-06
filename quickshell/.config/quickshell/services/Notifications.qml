@@ -15,7 +15,7 @@ import Quickshell.Services.Notifications
  *  - Notification groups by app
  */
 Singleton {
-	id: root
+    id: root
     component Notif: QtObject {
         id: wrapper
         required property int notificationId // Could just be `id` but it conflicts with the default prop in QtObject
@@ -147,7 +147,7 @@ Singleton {
     signal discardAll();
     signal timeout(id: var);
 
-	NotificationServer {
+    NotificationServer {
         id: notifServer
         // actionIconsSupported: true
         actionsSupported: true
@@ -166,7 +166,7 @@ Singleton {
                 "notification": notification,
                 "time": Date.now(),
             });
-			root.list = [...root.list, newNotifObject];
+            root.list = [...root.list, newNotifObject];
 
             // Popup
             if (!root.popupInhibited) {

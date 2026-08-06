@@ -27,7 +27,7 @@ cd dots-hyprland
 Then replace the config files with this fork:
 ```bash
 git clone https://github.com/Renqwee/dots-hyprland ~/renqwee-dots
-cp -r ~/renqwee-dots/* ~/.config/quickshell/ii/
+cp -r ~/renqwee-dots/* ~/.config/quickshell/
 ```
 
 ## Demo

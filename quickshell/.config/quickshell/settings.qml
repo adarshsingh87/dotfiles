@@ -60,7 +60,7 @@ ApplicationWindow {
             component: "modules/settings/AdvancedConfig.qml"
         },
         {
-           name: "RC",
+           name: Translation.tr("Effects"),
            icon: "more_horiz",
            component: "modules/settings/EffectsConfig.qml"
         },

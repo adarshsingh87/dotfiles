@@ -5,15 +5,15 @@ palette = 'colors'
 
 [palettes.colors]
 mustard = '#af8700' # example
-color1 = '#ffb59e'
-color2 = '#561f0d'
-color3 = '#d8c2bc'
-color4 = '#271d1b'
-color5 = '#561f0d'
-color6 = '#1a110f'
-color7 = '#1a110f'
-color8 = '#ffb59e'
-color9 = '#d7c68d'
+color1 = '#9ecafc'
+color2 = '#003356'
+color3 = '#c2c7cf'
+color4 = '#1d2024'
+color5 = '#003356'
+color6 = '#101418'
+color7 = '#101418'
+color8 = '#9ecafc'
+color9 = '#d5bee5'
 
 # Prompt symbols 
 [character]
