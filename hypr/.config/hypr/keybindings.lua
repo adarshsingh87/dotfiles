@@ -40,11 +40,13 @@
 
 local TERMINAL = "ghostty"
 
+local EXPLORER = 'dolphin'
+
 -- $EDITOR = code
 
 -- $EXPLORER = dolphin
 
-local BROWSER = "helium-browser --ozone-platform=x11"
+local BROWSER = "helium-browser --ozone-platform=wayland"
 
 local wm = "Window Management"
 
@@ -134,7 +136,7 @@ local d = "[Launcher|Apps]"
 
 hl.bind("$mainMod" .. " + " .. "return", hl.dsp.exec_cmd("ghostty"))
 
-hl.bind("$mainMod" .. " + " .. "E", hl.dsp.exec_cmd("local_var_EXPLORER"))
+hl.bind("$mainMod" .. " + " .. "E", hl.dsp.exec_cmd("dolphin"))
 
 hl.bind("$mainMod" .. " + " .. "B", hl.dsp.exec_cmd("helium-browser --ozone-platform=x11"))
 

@@ -149,13 +149,13 @@ hl.window_rule({
     opacity = "0.80 $& 0.80 $& 1",
 })
 
-hl.window_rule({
-    name  = "opacity_0_60____0_60",
-    match = {
-        match = "class ^(org.kde.dolphin)$",
-    },
-    opacity = "0.60 $& 0.60 $& 1",
-})
+-- hl.window_rule({
+--     name  = "opacity_0_60____0_60",
+--     match = {
+--         match = "class ^(org.kde.dolphin)$",
+--     },
+--     opacity = "0.60 $& 0.60 $& 1",
+-- })
 
 hl.window_rule({
     name  = "opacity_0_60____0_60",

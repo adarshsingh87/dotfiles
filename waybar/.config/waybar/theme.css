@@ -1,7 +1,7 @@
-@define-color bar-bg rgba(16,20,24,0.01);
-@define-color main-bg rgba(16,20,24,0.8);
-@define-color main-fg rgba(224,226,232,0.8);
+@define-color bar-bg rgba(17,19,24,0.01);
+@define-color main-bg rgba(17,19,24,0.8);
+@define-color main-fg rgba(226,226,233,0.8);
 @define-color wb-act-bg rgba(220,216,220,0.4);
-@define-color wb-act-fg #e0e2e8;
-@define-color wb-hvr-bg rgba(158,202,252,0.4);
-@define-color wb-hvr-fg rgba(0,51,86,0.8);
+@define-color wb-act-fg #e2e2e9;
+@define-color wb-hvr-bg rgba(173,198,255,0.4);
+@define-color wb-hvr-fg rgba(16,47,96,0.8);

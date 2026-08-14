@@ -11,63 +11,63 @@ variant = "dark"
 # ============================================================================
 
 [colors.core]
-accent = "#9ecafc"
-accent_foreground = "#003356"
-background = "#101418"
-foreground = "#e0e2e8"
-secondary_background = "#1d2024"
-border = "#42474e"
+accent = "#adc6ff"
+accent_foreground = "#102f60"
+background = "#111318"
+foreground = "#e2e2e9"
+secondary_background = "#1e1f25"
+border = "#44474f"
 
 # ============================================================================
 # Window Borders
 # ============================================================================
 
 [colors.main_window]
-border = "#42474e"
+border = "#44474f"
 
 [colors.settings_window]
-border = "#8c9199"
+border = "#8e9099"
 
 # ============================================================================
 # Accent Palette
 # ============================================================================
 
 [colors.accents]
-blue = "#9ecafc"
-green = "#d5bee5"
-magenta = "#bac8db"
+blue = "#adc6ff"
+green = "#debcdf"
+magenta = "#bfc6dc"
 orange = { name = "#ffb4ab", lighter = 40 }
 red = "#ffb4ab"
-yellow = { name = "#d5bee5", lighter = 80 }
-cyan = { name = "#9ecafc", lighter = 50 }
-purple = "#bac8db"
+yellow = { name = "#debcdf", lighter = 80 }
+cyan = { name = "#adc6ff", lighter = 50 }
+purple = "#bfc6dc"
 
 # ============================================================================
 # Text System
 # ============================================================================
 
 [colors.text]
-default = "#e0e2e8"
-muted = "#c2c7cf"
+default = "#e2e2e9"
+muted = "#c4c6d0"
 danger = "#ffb4ab"
-success = "#d5bee5"
-placeholder = { name = "#c2c7cf", opacity = 0.6 }
+success = "#debcdf"
+placeholder = { name = "#c4c6d0", opacity = 0.6 }
 
 [colors.text.selection]
-background = "#9ecafc"
-foreground = "#003356"
+background = "#adc6ff"
+foreground = "#102f60"
 
 [colors.text.links]
-default = "#9ecafc"
-visited = { name = "#d5bee5", darker = 20 }
+default = "#adc6ff"
+visited = { name = "#debcdf", darker = 20 }
 
 # ============================================================================
 # Input Fields
 # ============================================================================
 
 [colors.input]
-border = "#8c9199"
-border_focus = "#9ecafc"
+border = "#8e9099"
+border_focus = "#adc6ff"
 border_error = "#ffb4ab"
 
 # ============================================================================
@@ -75,53 +75,53 @@ border_error = "#ffb4ab"
 # ============================================================================
 
 [colors.button.primary]
-background = "#272a2f"
-foreground = "#e0e2e8"
+background = "#282a2f"
+foreground = "#e2e2e9"
 
 [colors.button.primary.hover]
-background = "#32353a"  
+background = "#33353a"  
 
 [colors.button.primary.focus]
-outline = "#9ecafc"
+outline = "#adc6ff"
 
 # ============================================================================
 # Lists
 # ============================================================================
 
 [colors.list.item.hover]
-background = { name = "#144974", opacity = 0.25 }  
-foreground = "#e0e2e8"
+background = { name = "#2b4678", opacity = 0.25 }  
+foreground = "#e2e2e9"
 
 [colors.list.item.selection]
-background = { name = "#144974", opacity = 0.50 }
-foreground = "#d0e4ff"
-secondary_background = "#144974"
-secondary_foreground = "#d0e4ff"
+background = { name = "#2b4678", opacity = 0.50 }
+foreground = "#d8e2ff"
+secondary_background = "#2b4678"
+secondary_foreground = "#d8e2ff"
 
 # ============================================================================
 # Grid Items
 # ============================================================================
 
 [colors.grid.item]
-background = "#1d2024"
+background = "#1e1f25"
 
 [colors.grid.item.hover]
-outline = { name = "#bac8db", opacity = 0.8 }
+outline = { name = "#bfc6dc", opacity = 0.8 }
 
 [colors.grid.item.selection]
-outline = { name = "#9ecafc" }
+outline = { name = "#adc6ff" }
 
 # ============================================================================
 # Scrollbars
 # ============================================================================
 
 [colors.scrollbars]
-background = { name = "#9ecafc", opacity = 0.2 }
+background = { name = "#adc6ff", opacity = 0.2 }
 
 # ============================================================================
 # Loading States
 # ============================================================================
 
 [colors.loading]
-bar = "#9ecafc"
-spinner = "#9ecafc"
+bar = "#adc6ff"
+spinner = "#adc6ff"
