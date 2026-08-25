@@ -119,7 +119,7 @@ Variants {
             clip: true
 
             // Wallpaper
-            StyledImage {
+            AnimatedImage {
                 id: wallpaper
                 visible: opacity > 0 && !blurLoader.active
                 opacity: (status === Image.Ready && !bgRoot.wallpaperIsVideo) ? 1 : 0
