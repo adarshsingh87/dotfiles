@@ -11,7 +11,6 @@ alias redis-cli=redis.cli
 #    # smth smth
 #end
 
-string match -q "$TERM_PROGRAM" kiro and . (kiro --locate-shell-integration-path fish)
 fish_add_path ~/Android/sdk
 fish_add_path ~/Android/sdk/cmdline-tools/latest/bin
 fish_add_path ~/Android/sdk/platform-tools
@@ -20,7 +19,6 @@ fish_add_path ~/Android/sdk/emulator
 set -x TERM xterm-256color
 # zoxide init fish | source
 starship init fish | source
-thefuck --alias | source
 fish_config theme choose Matugen
 
 function __zoxide_cd_internal --description 'Internal cd for zoxide (fish 4 embedded-functions workaround)'
@@ -54,8 +52,3 @@ zoxide init fish | source
 
 # opencode
 fish_add_path /home/nokia3310/.opencode/bin
-
-
-# >>> grok installer >>>
-fish_add_path $HOME/.grok/bin
-# <<< grok installer <<<

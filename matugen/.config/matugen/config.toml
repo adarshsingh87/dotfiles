@@ -93,10 +93,10 @@ output_path = '~/.zen/mp3ovtl7.Default (release)/chrome/github.css'
 input_path = '~/.config/matugen/templates/youtube.css'
 output_path = '~/.zen/mp3ovtl7.Default (release)/chrome/youtube.css'
 
-[templates.pywalfox]
-input_path = '~/.config/matugen/templates/pywalfox.json'
-output_path = '~/.cache/wal/colors.json'
-post_hook = 'pywalfox update'
+# [templates.pywalfox]
+# input_path = '~/.config/matugen/templates/pywalfox.json'
+# output_path = '~/.cache/wal/colors.json'
+# post_hook = 'pywalfox update'
 
 [templates.opencode]
 input_path = '~/.config/matugen/templates/opencode.json'
