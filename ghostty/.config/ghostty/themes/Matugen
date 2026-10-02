@@ -1,6 +1,6 @@
-background = #111318
-foreground = #e1e2e9
-cursor-color = #a5c8ff
-cursor-text = #00315e
-selection-background = #3d4758
-selection-foreground = #d8e3f8
+background = #151218
+foreground = #e7e0e8
+cursor-color = #d4bbfc
+cursor-text = #39255c
+selection-background = #4b4358
+selection-foreground = #eadef7
