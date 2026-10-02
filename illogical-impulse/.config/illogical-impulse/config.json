@@ -111,7 +111,7 @@
                     "vertical": false
                 },
                 "enable": true,
-                "placementStrategy": "mostBusy",
+                "placementStrategy": "free",
                 "quote": {
                     "enable": false,
                     "text": ""
@@ -119,14 +119,14 @@
                 "showOnlyWhenLocked": false,
                 "style": "cookie",
                 "styleLocked": "cookie",
-                "x": 21.31640625,
-                "y": 64.82421875
+                "x": 33.31640625,
+                "y": 50.82421875
             },
             "weather": {
                 "enable": true,
-                "placementStrategy": "mostBusy",
-                "x": 1715.12109375,
-                "y": 59.39453125
+                "placementStrategy": "free",
+                "x": 1720,
+                "y": 23.39453125
             }
         }
     },

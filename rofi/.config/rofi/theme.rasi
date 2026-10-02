@@ -1,9 +1,9 @@
 * {
-    main-bg:            #1a1110;
-    main-fg:            #f1dedc;
-    main-br:            #f1dedc;
-    main-ex:            #d8c2bf;
-    select-bg:          #e7bdb7;
-    select-fg:          #442926;
+    main-bg:            #0f1417;
+    main-fg:            #dfe3e7;
+    main-br:            #dfe3e7;
+    main-ex:            #c0c8cd;
+    select-bg:          #b4cad6;
+    select-fg:          #1f333d;
 }
 

@@ -1,6 +1,7 @@
 source /usr/share/cachyos-fish-config/cachyos-config.fish
 alias btop="btop --force-utf"
 alias cd="z"
+# alias docker="podman"
 alias ls="lsd"
 alias fastfetch="fastfetch --logo ~/.config/fastfetch/logo.txt --logo-type auto"
 alias redis-cli=redis.cli
@@ -53,6 +54,7 @@ zoxide init fish | source
 
 # opencode
 fish_add_path /home/nokia3310/.opencode/bin
+
 
 # >>> grok installer >>>
 fish_add_path $HOME/.grok/bin
