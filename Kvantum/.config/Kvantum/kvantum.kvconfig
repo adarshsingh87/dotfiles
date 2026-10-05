@@ -1,2 +1,5 @@
 [General]
 theme=matugen
+
+[Applications]
+matugen-transparent=xdg-desktop-portal-kde

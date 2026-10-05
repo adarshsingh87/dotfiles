@@ -65,6 +65,15 @@ output_path = '~/.config/Kvantum/matugen/matugen.kvconfig'
 input_path = '~/.config/matugen/templates/kvantum-colors.svg'
 output_path = '~/.config/Kvantum/matugen/matugen.svg'
 
+[templates.kvantum_transparent_kvconfig]
+input_path = '~/.config/matugen/templates/kvantum-colors-transparent.kvconfig'
+output_path = '~/.config/Kvantum/matugen-transparent/matugen-transparent.kvconfig'
+post_hook = 'systemctl --user try-restart plasma-xdg-desktop-portal-kde.service'
+
+[templates.kvantum_transparent_svg]
+input_path = '~/.config/matugen/templates/kvantum-colors.svg'
+output_path = '~/.config/Kvantum/matugen-transparent/matugen-transparent.svg'
+
 [templates.quickshell]
 input_path = '~/.config/matugen/templates/quickshell.json'
 output_path = '~/.local/state/quickshell/user/generated/colors.json'
