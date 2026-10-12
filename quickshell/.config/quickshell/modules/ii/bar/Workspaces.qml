@@ -88,9 +88,10 @@ Item {
     WheelHandler {
         onWheel: (event) => {
             if (event.angleDelta.y < 0)
-                Hyprland.dispatch(`workspace r+1`);
+                Hyprland.dispatch(`hl.dsp.focus({workspace = "r+1"})`);
             else if (event.angleDelta.y > 0)
-                Hyprland.dispatch(`workspace r-1`);
+                Hyprland.dispatch(`hl.dsp.focus({workspace = "r-1"})`);
+
         }
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
     }
@@ -100,7 +101,7 @@ Item {
         acceptedButtons: Qt.BackButton
         onPressed: (event) => {
             if (event.button === Qt.BackButton) {
-                Hyprland.dispatch(`togglespecialworkspace`);
+                Hyprland.dispatch(`hl.dsp.workspace.toggle_special("special")`);
             }
         }
     }
@@ -219,7 +220,7 @@ Item {
                     propagateComposedEvents: true
                     onEntered: button.isHovered = true
                     onExited: button.isHovered = false
-                    onPressed: Hyprland.dispatch(`workspace ${button.workspaceValue}`)
+                    onPressed: Hyprland.dispatch(`hl.dsp.focus({workspace = ${button.workspaceValue}})`);
                 }
 
                 Item {

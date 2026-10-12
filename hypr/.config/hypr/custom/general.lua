@@ -1,0 +1,73 @@
+-- Ported look from old HyDE setup (old wins):
+--   borders.conf:1-9 gaps 2/4 border 2 active 8bd0f0ff+1b2023ff 45deg inactive transparent
+--   themes/theme.conf:18-29 rounding 2 blur size10 passes3
+--   nvidia.conf:17 cursor no_hardware_cursors
+--   userprefs.conf:23-37 touchpad natural_scroll
+--   animations/fast.conf:8-26
+
+hl.config({
+	general = {
+		gaps_in = 0,
+		gaps_out = 2,
+		border_size = 2,
+		col = {
+			active_border = { colors = { "rgba(c1c1ffff)", "rgba(1f1f25ff)" }, angle = 45 },
+			inactive_border = "rgba(00000000)",
+		},
+		layout = "dwindle",
+		resize_on_border = true,
+	},
+	decoration = {
+		rounding = 2,
+		blur = {
+			enabled = true,
+			size = 10,
+			passes = 3,
+			new_optimizations = true,
+			ignore_opacity = true,
+			xray = false,
+			special = true,
+		},
+	},
+	cursor = {
+		no_hardware_cursors = true,
+	},
+	input = {
+		touchpad = {
+			natural_scroll = true,
+			disable_while_typing = true,
+		},
+	},
+	animations = {
+		enabled = true,
+	},
+})
+
+-- Fast curves from animations/fast.conf
+hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
+hl.curve("md3_standard", { type = "bezier", points = { { 0.2, 0 }, { 0, 1 } } })
+hl.curve("md3_decel", { type = "bezier", points = { { 0.05, 0.7 }, { 0.1, 1 } } })
+hl.curve("md3_accel", { type = "bezier", points = { { 0.3, 0 }, { 0.8, 0.15 } } })
+hl.curve("overshot", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.1 } } })
+hl.curve("crazyshot", { type = "bezier", points = { { 0.1, 1.5 }, { 0.76, 0.92 } } })
+hl.curve("hyprnostretch", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.0 } } })
+hl.curve("fluent_decel", { type = "bezier", points = { { 0.1, 1 }, { 0, 1 } } })
+hl.curve("easeInOutCirc", { type = "bezier", points = { { 0.85, 0 }, { 0.15, 1 } } })
+hl.curve("easeOutCirc", { type = "bezier", points = { { 0, 0.55 }, { 0.45, 1 } } })
+hl.curve("easeOutExpo", { type = "bezier", points = { { 0.16, 1 }, { 0.3, 1 } } })
+
+-- Fast animations from animations/fast.conf:21-25
+hl.animation({ leaf = "windows", enabled = true, speed = 3, bezier = "md3_decel", style = "popin 60%" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 3, bezier = "md3_decel", style = "popin 60%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "md3_decel", style = "popin 60%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 3, bezier = "md3_decel", style = "slide" })
+hl.animation({ leaf = "border", enabled = true, speed = 10, bezier = "default" })
+hl.animation({ leaf = "fade", enabled = true, speed = 2.5, bezier = "md3_decel" })
+hl.animation({ leaf = "fadeIn", enabled = true, speed = 2.5, bezier = "md3_decel" })
+hl.animation({ leaf = "fadeOut", enabled = true, speed = 2.5, bezier = "md3_decel" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3.5, bezier = "easeOutExpo", style = "slide" })
+hl.animation({ leaf = "workspacesIn", enabled = true, speed = 3.5, bezier = "easeOutExpo", style = "slide" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 3.5, bezier = "easeOutExpo", style = "slide" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3, bezier = "md3_decel", style = "slidevert" })
+hl.animation({ leaf = "specialWorkspaceIn", enabled = true, speed = 3, bezier = "md3_decel", style = "slidevert" })
+hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 3, bezier = "md3_decel", style = "slidevert" })

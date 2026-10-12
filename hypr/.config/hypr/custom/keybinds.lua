@@ -1,0 +1,195 @@
+hl.bind("CTRL+SUPER+ALT+Slash", hl.dsp.exec_cmd("xdg-open ~/.config/hypr/custom/keybinds.lua"), {description = "Edit user keybinds"} )
+-- Ported from dotfiles/hypr/.config/hypr/keybindings.conf (SUPER = mainMod).
+-- Prefer-old dedup: stock hyprland/keybinds.lua binds that collide with old combos
+-- are removed first via hl.unbind (verified working), then old binds are defined.
+-- Native dispatchers only: classic `hyprctl dispatch <dispatcher> <args>` is broken
+-- on Hyprland 0.56 (Lua rewrite); use hl.dsp.* objects (group.toggle, window.cycle_next,
+-- window.move/resize, focus) plus helper scripts where the API has gaps.
+-- Lost stock hotkeys where old took the letter (use qs/settings or rebind): SUPER+L lock,
+-- SUPER+J bar, SUPER+K osk, SUPER+G overlay, SUPER+M media panel, SUPER+B/O left sidebar
+-- (SUPER+O still works), SUPER+V/P clipboard/emoji (now vicinae).
+
+-- ### Remove colliding stock binds (pcall: no-op if already gone) ###
+pcall(hl.unbind, "SUPER + Q")
+pcall(hl.unbind, "ALT + F4")
+pcall(hl.unbind, "SUPER + W")
+pcall(hl.unbind, "SUPER + G")
+pcall(hl.unbind, "SUPER + M")
+pcall(hl.unbind, "SUPER + SHIFT + M")
+pcall(hl.unbind, "SUPER + J")
+pcall(hl.unbind, "SUPER + K")
+pcall(hl.unbind, "SUPER + L")
+pcall(hl.unbind, "SUPER + Return")
+pcall(hl.unbind, "SUPER + E")
+pcall(hl.unbind, "SUPER + B")
+pcall(hl.unbind, "SUPER + N")
+pcall(hl.unbind, "SUPER + A")
+pcall(hl.unbind, "SUPER + Period")
+pcall(hl.unbind, "SUPER + V")
+pcall(hl.unbind, "SUPER + SHIFT + P")
+pcall(hl.unbind, "SUPER + SHIFT + L")
+pcall(hl.unbind, "SUPER + SHIFT + S")
+pcall(hl.unbind, "SUPER + ALT + S")
+pcall(hl.unbind, "SUPER + S")
+pcall(hl.unbind, "SUPER + mouse_down")
+pcall(hl.unbind, "SUPER + mouse_up")
+pcall(hl.unbind, "SUPER + mouse:272")
+pcall(hl.unbind, "SUPER + mouse:273")
+pcall(hl.unbind, "CTRL + ALT + Delete")
+pcall(hl.unbind, "XF86AudioMute")
+pcall(hl.unbind, "XF86AudioMicMute")
+pcall(hl.unbind, "XF86AudioLowerVolume")
+pcall(hl.unbind, "XF86AudioRaiseVolume")
+pcall(hl.unbind, "XF86AudioPlay")
+pcall(hl.unbind, "XF86AudioPause")
+pcall(hl.unbind, "XF86AudioNext")
+pcall(hl.unbind, "XF86AudioPrev")
+pcall(hl.unbind, "XF86MonBrightnessUp")
+pcall(hl.unbind, "XF86MonBrightnessDown")
+pcall(hl.unbind, "Print")
+pcall(hl.unbind, "CTRL + SUPER + Right")
+pcall(hl.unbind, "CTRL + SUPER + Left")
+pcall(hl.unbind, "CTRL + SUPER + Down")
+pcall(hl.unbind, "CTRL + SUPER + ALT + Right")
+pcall(hl.unbind, "CTRL + SUPER + ALT + Left")
+pcall(hl.unbind, "CTRL + SUPER + SHIFT + Right")
+pcall(hl.unbind, "CTRL + SUPER + SHIFT + Left")
+for i = 1, 9 do pcall(hl.unbind, "SUPER + " .. i) end
+for _, c in ipairs({ 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 }) do pcall(hl.unbind, "SUPER + code:" .. c) end
+for i = 0, 9 do pcall(hl.unbind, "SUPER + ALT + " .. i) end
+-- Tap-SUPER alone opens quickshell search (stock searchToggleRelease + fuzzel
+-- fallback + workspaceNumber on SUPER_L/R). Disabled per user request.
+pcall(hl.unbind, "SUPER + SUPER_L")
+pcall(hl.unbind, "SUPER + SUPER_R")
+pcall(hl.unbind, "SUPER_L")
+pcall(hl.unbind, "SUPER_R")
+
+-- ### Old binds (keybindings.conf) ###
+-- Window Management (29-39). Close (not kill): kill SIGKILLs the whole client
+-- process, which wipes all windows of single-process apps like ghostty.
+hl.bind("SUPER + Q", hl.dsp.window.close(), { description = "Old: close focused window" })
+hl.bind("ALT + F4", hl.dsp.window.close(), { description = "Old: close focused window" })
+hl.bind("SUPER + Delete", hl.dsp.exec_cmd("pkill -i hyprland"), { description = "Old: kill hyprland session" })
+hl.bind("SUPER + W", hl.dsp.window.float({ action = "toggle" }), { description = "Old: toggle floating" })
+hl.bind("SUPER + G", hl.dsp.group.toggle(), { description = "Old: toggle group" })
+hl.bind("SHIFT + F11", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), { description = "Old: toggle fullscreen" })
+hl.bind("SUPER + SHIFT + F", hl.dsp.window.pin(), { description = "Old: toggle pin" })
+hl.bind("CTRL + ALT + Delete", hl.dsp.global("quickshell:sessionToggle"), { description = "Old: logout menu" })
+hl.bind("SUPER + M", hl.dsp.exec_cmd("minhypr minimize"), { description = "Old: minimize (needs minhypr)" })
+hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd("minhypr restore-last"), { description = "Old: maximize/restore (needs minhypr)" })
+
+-- Group Navigation (42-43)
+hl.bind("SUPER + CTRL + H", hl.dsp.group.prev(), { description = "Old: group backwards" })
+hl.bind("SUPER + CTRL + L", hl.dsp.group.next(), { description = "Old: group forwards" })
+
+-- Change focus (46-50)
+hl.bind("SUPER + H", hl.dsp.focus({ direction = "l" }), { description = "Old: focus left" })
+hl.bind("SUPER + L", hl.dsp.focus({ direction = "r" }), { description = "Old: focus right" })
+hl.bind("SUPER + K", hl.dsp.focus({ direction = "u" }), { description = "Old: focus up" })
+hl.bind("SUPER + J", hl.dsp.focus({ direction = "d" }), { description = "Old: focus down" })
+hl.bind("ALT + Tab", hl.dsp.window.cycle_next(), { description = "Old: cycle focus" })
+
+-- Resize Active Window (54-57)
+-- Resize Active Window (54-57) via resize-active.sh (relative +-30 over exact-only API)
+hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("$HOME/.config/hypr/resize-active.sh 30 0"), { repeating = true, description = "Old: resize right" })
+hl.bind("SUPER + SHIFT + H", hl.dsp.exec_cmd("$HOME/.config/hypr/resize-active.sh -30 0"), { repeating = true, description = "Old: resize left" })
+hl.bind("SUPER + SHIFT + K", hl.dsp.exec_cmd("$HOME/.config/hypr/resize-active.sh 0 -30"), { repeating = true, description = "Old: resize up" })
+hl.bind("SUPER + SHIFT + J", hl.dsp.exec_cmd("$HOME/.config/hypr/resize-active.sh 0 30"), { repeating = true, description = "Old: resize down" })
+
+-- Move active window around workspace (61-65) via move-window.sh (float-aware)
+hl.bind("SUPER + SHIFT + CTRL + Left", hl.dsp.exec_cmd("$HOME/.config/hypr/move-window.sh -30 0 l"), { repeating = true, description = "Old: move window left" })
+hl.bind("SUPER + SHIFT + CTRL + Right", hl.dsp.exec_cmd("$HOME/.config/hypr/move-window.sh 30 0 r"), { repeating = true, description = "Old: move window right" })
+hl.bind("SUPER + SHIFT + CTRL + Up", hl.dsp.exec_cmd("$HOME/.config/hypr/move-window.sh 0 -30 u"), { repeating = true, description = "Old: move window up" })
+hl.bind("SUPER + SHIFT + CTRL + Down", hl.dsp.exec_cmd("$HOME/.config/hypr/move-window.sh 0 30 d"), { repeating = true, description = "Old: move window down" })
+
+-- Move/Resize with mouse (69-70)
+hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true, description = "Old: move window" })
+hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Old: resize window" })
+
+-- Launchers (74-81)
+hl.bind("SUPER + Return", hl.dsp.exec_cmd(terminal), { description = "Old: terminal" })
+hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager), { description = "Old: file explorer" })
+hl.bind("SUPER + B", hl.dsp.exec_cmd(browser), { description = "Old: web browser" })
+hl.bind("SUPER + N", hl.dsp.global("quickshell:sidebarRightToggle"), { description = "Old: notification center" })
+hl.bind("SUPER + A", hl.dsp.exec_cmd("pypr toggle notes"), { description = "Old: notes (pypr)" })
+hl.bind("SUPER + SHIFT + Z", hl.dsp.exec_cmd("pypr zoom ++0.5"), { description = "Old: zoom in" })
+hl.bind("SUPER + Z", hl.dsp.exec_cmd("pypr zoom"), { description = "Old: zoom toggle" })
+
+-- Rofi menus -> vicinae (86-88)
+hl.bind("SUPER + Space", hl.dsp.exec_cmd("vicinae toggle"), { description = "Old: Vicinae (needs vicinae)" })
+hl.bind("SUPER + Period", hl.dsp.exec_cmd("vicinae deeplink vicinae://launch/core/search-emojis"), { description = "Old: emoji picker" })
+hl.bind("SUPER + V", hl.dsp.exec_cmd("vicinae deeplink vicinae://launch/clipboard/history"), { description = "Old: clipboard" })
+
+-- Hardware Audio (93-98)
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, description = "Old: mute output" })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true, description = "Old: mute mic" })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"), { locked = true, repeating = true, description = "Old: lower volume" })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+ -l 1.5"), { locked = true, repeating = true, description = "Old: raise volume" })
+
+-- Media (101-104)
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, description = "Old: play media" })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, description = "Old: pause media" })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true, description = "Old: next media" })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true, description = "Old: prev media" })
+
+-- Brightness (107-108)
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl s 5%+"), { locked = true, repeating = true, description = "Old: brighter" })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 5%-"), { locked = true, repeating = true, description = "Old: dimmer" })
+
+-- Screen Capture (112-113)
+hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -an"), { description = "Old: color picker" })
+hl.bind("Print", hl.dsp.exec_cmd("qs -p $HOME/.config/quickshell/shell.qml ipc call region screenshot"), { locked = true, description = "Old: print monitors" })
+
+-- Workspaces Navigation via goToPreviousTab.sh (117-126)
+hl.bind("SUPER + 1", hl.dsp.exec_cmd("$HOME/.config/hypr/goToPreviousTab.sh 1"), { description = "Old: workspace 1" })
+hl.bind("SUPER + 2", hl.dsp.exec_cmd("$HOME/.config/hypr/goToPreviousTab.sh 2"), { description = "Old: workspace 2" })
+hl.bind("SUPER + 3", hl.dsp.exec_cmd("$HOME/.config/hypr/goToPreviousTab.sh 3"), { description = "Old: workspace 3" })
+hl.bind("SUPER + 4", hl.dsp.exec_cmd("$HOME/.config/hypr/goToPreviousTab.sh 4"), { description = "Old: workspace 4" })
+hl.bind("SUPER + 5", hl.dsp.exec_cmd("$HOME/.config/hypr/goToPreviousTab.sh 5"), { description = "Old: workspace 5" })
+hl.bind("SUPER + 6", hl.dsp.exec_cmd("$HOME/.config/hypr/goToPreviousTab.sh 6"), { description = "Old: workspace 6" })
+hl.bind("SUPER + 7", hl.dsp.exec_cmd("$HOME/.config/hypr/goToPreviousTab.sh 7"), { description = "Old: workspace 7" })
+hl.bind("SUPER + 8", hl.dsp.exec_cmd("$HOME/.config/hypr/goToPreviousTab.sh 8"), { description = "Old: workspace 8" })
+hl.bind("SUPER + 9", hl.dsp.exec_cmd("$HOME/.config/hypr/goToPreviousTab.sh 9"), { description = "Old: workspace 9" })
+hl.bind("SUPER + grave", hl.dsp.focus({ workspace = "previous" }), { description = "Old: previous workspace" })
+
+-- Relative workspace (129-133)
+hl.bind("SUPER + CTRL + Right", hl.dsp.focus({ workspace = "r+1" }), { description = "Old: workspace forwards" })
+hl.bind("SUPER + CTRL + Left", hl.dsp.focus({ workspace = "r-1" }), { description = "Old: workspace backwards" })
+hl.bind("SUPER + CTRL + Down", hl.dsp.focus({ workspace = "empty" }), { description = "Old: empty workspace" })
+
+-- Move window to workspace (137-146)
+hl.bind("SUPER + SHIFT + 1", hl.dsp.window.move({ workspace = 1 }), { description = "Old: move to 1" })
+hl.bind("SUPER + SHIFT + 2", hl.dsp.window.move({ workspace = 2 }), { description = "Old: move to 2" })
+hl.bind("SUPER + SHIFT + 3", hl.dsp.window.move({ workspace = 3 }), { description = "Old: move to 3" })
+hl.bind("SUPER + SHIFT + 4", hl.dsp.window.move({ workspace = 4 }), { description = "Old: move to 4" })
+hl.bind("SUPER + SHIFT + 5", hl.dsp.window.move({ workspace = 5 }), { description = "Old: move to 5" })
+hl.bind("SUPER + SHIFT + 6", hl.dsp.window.move({ workspace = 6 }), { description = "Old: move to 6" })
+hl.bind("SUPER + SHIFT + 7", hl.dsp.window.move({ workspace = 7 }), { description = "Old: move to 7" })
+hl.bind("SUPER + SHIFT + 8", hl.dsp.window.move({ workspace = 8 }), { description = "Old: move to 8" })
+hl.bind("SUPER + SHIFT + 9", hl.dsp.window.move({ workspace = 9 }), { description = "Old: move to 9" })
+hl.bind("SUPER + SHIFT + 0", hl.dsp.window.move({ workspace = 10 }), { description = "Old: move to 10" })
+
+-- Move window to relative workspace (150-151)
+hl.bind("SUPER + CTRL + ALT + Right", hl.dsp.window.move({ workspace = "r+1" }), { description = "Old: move to next" })
+hl.bind("SUPER + CTRL + ALT + Left", hl.dsp.window.move({ workspace = "r-1" }), { description = "Old: move to prev" })
+
+-- Scroll workspaces (156-157)
+hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e-1" }), { description = "Old: next workspace" })
+hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "e+1" }), { description = "Old: prev workspace" })
+
+-- Special workspace scratchpad (162-164)
+hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ workspace = "special:special" }), { description = "Old: move to scratchpad" })
+hl.bind("SUPER + ALT + S", hl.dsp.window.move({ workspace = "special:special", follow = false }), { description = "Old: move silent to scratchpad" })
+hl.bind("SUPER + S", hl.dsp.workspace.toggle_special("special"), { description = "Old: toggle scratchpad" })
+
+-- Move silently (168-177)
+hl.bind("SUPER + ALT + 1", hl.dsp.window.move({ workspace = 1, follow = false }), { description = "Old: silent to 1" })
+hl.bind("SUPER + ALT + 2", hl.dsp.window.move({ workspace = 2, follow = false }), { description = "Old: silent to 2" })
+hl.bind("SUPER + ALT + 3", hl.dsp.window.move({ workspace = 3, follow = false }), { description = "Old: silent to 3" })
+hl.bind("SUPER + ALT + 4", hl.dsp.window.move({ workspace = 4, follow = false }), { description = "Old: silent to 4" })
+hl.bind("SUPER + ALT + 5", hl.dsp.window.move({ workspace = 5, follow = false }), { description = "Old: silent to 5" })
+hl.bind("SUPER + ALT + 6", hl.dsp.window.move({ workspace = 6, follow = false }), { description = "Old: silent to 6" })
+hl.bind("SUPER + ALT + 7", hl.dsp.window.move({ workspace = 7, follow = false }), { description = "Old: silent to 7" })
+hl.bind("SUPER + ALT + 8", hl.dsp.window.move({ workspace = 8, follow = false }), { description = "Old: silent to 8" })
+hl.bind("SUPER + ALT + 9", hl.dsp.window.move({ workspace = 9, follow = false }), { description = "Old: silent to 9" })
+hl.bind("SUPER + ALT + 0", hl.dsp.window.move({ workspace = 10, follow = false }), { description = "Old: silent to 10" })
