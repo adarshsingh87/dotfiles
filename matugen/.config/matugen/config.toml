@@ -114,3 +114,11 @@ output_path = '~/.config/opencode/themes/matugen.json'
 [templates.kde_colors]
 input_path = '~/.config/matugen/templates/color.txt'
 output_path = '~/.local/state/quickshell/user/generated/color.txt'
+
+[templates.t3code-dark]
+input_path = '~/.config/matugen/templates/t3code-dark.json'
+output_path = '~/.t3/userdata/themes/matugen-dark.json'
+ 
+[templates.t3code-light]
+input_path = '~/.config/matugen/templates/t3code-light.json'
+output_path = '~/.t3/userdata/themes/matugen-light.json'
