@@ -2,7 +2,14 @@
 
 baseDir=~/dotfiles/wallpapers
 
-wallpaper=$(find "$baseDir" -maxdepth 1 -type f | shuf -n1)
+mapfile -t files < <(find "$baseDir" -maxdepth 1 -type f)
+
+if ((${#files[@]})); then
+    wallpaper=${files[RANDOM % ${#files[@]}]}
+else
+    echo "No wallpapers found in $baseDir" >&2
+    exit 1
+fi
 
 echo "$wallpaper"
 
