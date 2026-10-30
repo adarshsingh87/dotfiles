@@ -1,5 +1,6 @@
 -- Ported look from old HyDE setup (old wins):
---   borders.conf:1-9 gaps 2/4 border 2 active 8bd0f0ff+1b2023ff 45deg inactive transparent
+--   borders.conf:1-9 gaps 2/4 border 2
+--   Border colors come from matugen (templates/hyprland-colors.lua -> hyprland/colors.lua)
 --   themes/theme.conf:18-29 rounding 2 blur size10 passes3
 --   nvidia.conf:17 cursor no_hardware_cursors
 --   userprefs.conf:23-37 touchpad natural_scroll
@@ -10,10 +11,6 @@ hl.config({
 		gaps_in = 0,
 		gaps_out = 2,
 		border_size = 2,
-		col = {
-			active_border = { colors = { "rgba(c1c1ffff)", "rgba(1f1f25ff)" }, angle = 45 },
-			inactive_border = "rgba(00000000)",
-		},
 		layout = "dwindle",
 		resize_on_border = true,
 	},

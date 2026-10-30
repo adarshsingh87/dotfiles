@@ -5,7 +5,7 @@
 -- Re-enable blur: stock hyprland/rules.lua:7 sets no_blur=true for class .* which kills all window blur
 -- Old themes/theme.conf:18-29 has blur enabled, so override it back on (custom loads after stock)
 
--- Scratchpad: match default workspace padding (gaps 2/4 from borders.conf)
+-- Scratchpad: match default workspace padding (gaps 2/4 from old borders.conf)
 hl.workspace_rule({ workspace = "special:special", gaps_out = 4, gaps_in = 2 })
 
 -- idle_inhibit fullscreen (windowrules.conf:11-13)
