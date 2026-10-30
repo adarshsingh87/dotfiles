@@ -9,6 +9,7 @@ import Qt5Compat.GraphicalEffects
 import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Hyprland
+import Quickshell.Io
 
 import qs.modules.ii.sidebarRight.quickToggles
 import qs.modules.ii.sidebarRight.quickToggles.classicStyle
@@ -29,6 +30,12 @@ Item {
     property bool showNightLightDialog: false
     property bool showWifiDialog: false
     property bool editMode: false
+
+    FileView {
+        id: hostnameFile
+        path: "/etc/hostname"
+        blockLoading: true
+    }
     property alias blurItem: sidebarRightBackground
 
     Connections {
@@ -73,11 +80,15 @@ Item {
             anchors.margins: sidebarPadding
             spacing: sidebarPadding
 
+            WallpaperBanner {
+                Layout.fillWidth: true
+            }
+
             SystemButtonRow {
                 Layout.fillHeight: false
                 Layout.fillWidth: true
                 // Layout.margins: 10
-                Layout.topMargin: 5
+                Layout.topMargin: 0
                 Layout.bottomMargin: 0
             }
 
@@ -232,23 +243,20 @@ Item {
             implicitWidth: uptimeRow.implicitWidth + 24
             implicitHeight: uptimeRow.implicitHeight + 8
             
-            Row {
+            Column {
                 id: uptimeRow
-                anchors.centerIn: parent
-                spacing: 8
-                CustomIcon {
-                    id: distroIcon
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 25
-                    height: 25
-                    source: SystemInfo.distroIcon
-                    colorize: true
-                    color: Appearance.colors.colOnLayer0
-                }
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.left: parent.left
+                anchors.leftMargin: 4
+                spacing: -2
                 StyledText {
-                    anchors.verticalCenter: parent.verticalCenter
                     font.pixelSize: Appearance.font.pixelSize.normal
                     color: Appearance.colors.colOnLayer0
+                    text: `${SystemInfo.username}@${hostnameFile.text().trim()}`
+                }
+                StyledText {
+                    font.pixelSize: Appearance.font.pixelSize.smaller
+                    color: Appearance.colors.colSubtext
                     text: Translation.tr("Up %1").arg(DateTime.uptime)
                     textFormat: Text.MarkdownText
                 }
