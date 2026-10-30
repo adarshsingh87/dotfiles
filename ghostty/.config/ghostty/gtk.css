@@ -1,0 +1,7 @@
+/* Match the quickshell sidebar: Hyprland blur behind a single 20% tint
+   (background-opacity in config). Keep the GTK window itself clear so it
+   doesn't stack a second dark layer, focused or unfocused (backdrop). */
+window,
+window:backdrop {
+  background-color: transparent;
+}

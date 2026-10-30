@@ -18,15 +18,35 @@ hl.config({
 		resize_on_border = true,
 	},
 	decoration = {
+		shadow = {
+			enabled = true,
+			range = 20,
+			offset = { 0, 2 },
+			render_power = 4,
+			color = "rgba(00000020)",
+		},
 		rounding = 2,
 		blur = {
 			enabled = true,
 			size = 10,
 			passes = 3,
 			new_optimizations = true,
-			ignore_opacity = true,
+			ignore_opacity = false,
 			xray = false,
 			special = true,
+			-- vibrancy = 0.5,
+			-- vibrancy_darkness = 0.25,
+			-- variant = "drops",
+			-- drops = {
+			-- 	speed = 1,
+			-- },
+			-- glass = {
+			-- 	size = 20,
+			-- },
+		},
+		wobble = {
+			enabled = true,
+			mesh = 6,
 		},
 	},
 	cursor = {

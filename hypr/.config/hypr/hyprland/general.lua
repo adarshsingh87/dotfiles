@@ -68,24 +68,6 @@ hl.config({
 			respect_gaps = true,
 		},
 	},
-	decoration = {
-		-- 2 = circle, higher = squircle, 4 = very obvious squircle
-		-- Fuck clearly visible squircles. 100% Apple brainrot.
-		shadow = {
-			enabled = true,
-			range = 20,
-			offset = { 0, 2 },
-			render_power = 10,
-			color = "rgba(00000020)",
-		},
-		-- Dim
-		dim_inactive = true,
-		dim_strength = 0.05,
-		dim_special = 0.2,
-	},
-	animations = {
-		enabled = true,
-	},
 	dwindle = {
 		preserve_split = true,
 		smart_split = false,
