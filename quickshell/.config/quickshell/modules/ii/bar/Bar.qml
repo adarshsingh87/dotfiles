@@ -62,7 +62,7 @@ Scope {
                 }
                 BackgroundEffect.blurRegion: Region {
                     regions: [
-                        Region { item: barContent.barGroupActiveWindowBlur; radius: Appearance.rounding.small },
+                        Region { item: barContent.barGroupVisualizerBlur; radius: Appearance.rounding.small },
                         Region { item: barContent.leftCenterGroupBlur; radius: Appearance.rounding.small },
                         Region { item: barContent.middleCenterGroupBlur; radius: Appearance.rounding.small },
                         Region { item: barContent.rightCenterGroupContentBlur; radius: Appearance.rounding.small },

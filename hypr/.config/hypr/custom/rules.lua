@@ -143,3 +143,6 @@ hl.window_rule({ match = { title = "^(Properties for.*)$" }, float = true, cente
 -- the bar's own pixels were ignored -> transparency without frost.
 -- Lower it so translucent shell surfaces actually blur (old HyDE used 0 for rofi/swaync).
 -- hl.layer_rule({ match = { namespace = "quickshell:.*" }, ignore_alpha = 0.3 })
+
+-- Right sidebar slides in from the screen edge instead of the default layer popin
+hl.layer_rule({ match = { namespace = "^quickshell:sidebarRight$" }, animation = "slide right" })

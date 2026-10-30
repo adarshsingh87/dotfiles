@@ -8,6 +8,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.Mpris
 import Quickshell.Hyprland
+import Quickshell.Widgets
 
 Item {
     id: root
@@ -16,7 +17,7 @@ Item {
     readonly property string cleanedTitle: StringUtils.cleanMusicTitle(activePlayer?.trackTitle) || Translation.tr("No media")
 
     Layout.fillHeight: true
-    implicitWidth: rowLayout.implicitWidth + rowLayout.spacing * 2
+    implicitWidth: rowLayout.implicitWidth
     implicitHeight: Appearance.sizes.barHeight
 
     Timer {
@@ -45,45 +46,91 @@ Item {
     RowLayout { // Real content
         id: rowLayout
 
-        spacing: 4
+        spacing: 8
         anchors.fill: parent
 
-        ClippedFilledCircularProgress {
-            id: mediaCircProg
+        ClippingRectangle { // Cover art
             Layout.alignment: Qt.AlignVCenter
-            lineWidth: Appearance.rounding.unsharpen
-            value: activePlayer?.position / activePlayer?.length
-            implicitSize: 20
-            colPrimary: Appearance.colors.colOnSecondaryContainer
-            enableAnimation: true
+            implicitWidth: 26
+            implicitHeight: 26
+            radius: width / 2
+            color: Appearance.colors.colSecondaryContainer
 
-            Item {
+            MaterialSymbol {
                 anchors.centerIn: parent
-                width: mediaCircProg.implicitSize
-                height: mediaCircProg.implicitSize
-                
-                MaterialSymbol {
-                    anchors.centerIn: parent
-                    fill: 1
-                    text: activePlayer?.isPlaying ? "pause" : "music_note"
-                    iconSize: Appearance.font.pixelSize.normal
-                    color: Appearance.m3colors.m3onSecondaryContainer
-                }
+                visible: coverArt.status !== Image.Ready
+                fill: 1
+                text: "music_note"
+                iconSize: Appearance.font.pixelSize.normal
+                color: Appearance.colors.colOnSecondaryContainer
+            }
+
+            Image {
+                id: coverArt
+                anchors.fill: parent
+                source: activePlayer?.trackArtUrl ?? ""
+                fillMode: Image.PreserveAspectCrop
+                sourceSize.width: 64
+                sourceSize.height: 64
+                asynchronous: true
             }
         }
 
-        StyledText {
+        ColumnLayout {
             visible: Config.options.bar.verbose
-            width: rowLayout.width - (CircularProgress.size + rowLayout.spacing * 2)
             Layout.alignment: Qt.AlignVCenter
-            Layout.fillWidth: true // Ensures the text takes up available space
-            Layout.rightMargin: rowLayout.spacing
-            horizontalAlignment: Text.AlignHCenter
-            elide: Text.ElideRight // Truncates the text on the right
-            color: Appearance.colors.colOnLayer1
-            text: `${cleanedTitle}${activePlayer?.trackArtist ? ' • ' + activePlayer.trackArtist : ''}`
+            Layout.fillWidth: true
+            spacing: -4
+
+            StyledText {
+                Layout.fillWidth: true
+                elide: Text.ElideRight
+                font.pixelSize: Appearance.font.pixelSize.smaller
+                color: Appearance.colors.colOnLayer1
+                text: activePlayer?.trackArtist || Translation.tr("Media")
+            }
+            StyledText {
+                Layout.fillWidth: true
+                elide: Text.ElideRight
+                font.pixelSize: Appearance.font.pixelSize.smaller
+                color: Appearance.colors.colSubtext
+                text: root.cleanedTitle
+            }
         }
 
-    }
+        RippleButton { // Play/pause
+            Layout.alignment: Qt.AlignVCenter
+            implicitWidth: 38
+            implicitHeight: 24
+            buttonRadius: Appearance.rounding.full
+            colBackground: Appearance.colors.colPrimary
+            colBackgroundHover: Appearance.colors.colPrimaryHover
+            colRipple: Appearance.colors.colPrimaryActive
+            onClicked: activePlayer?.togglePlaying()
 
+            contentItem: MaterialSymbol {
+                horizontalAlignment: Text.AlignHCenter
+                fill: 1
+                text: activePlayer?.isPlaying ? "pause" : "play_arrow"
+                iconSize: Appearance.font.pixelSize.large
+                color: Appearance.colors.colOnPrimary
+            }
+        }
+
+        RippleButton { // Next
+            Layout.alignment: Qt.AlignVCenter
+            implicitWidth: 24
+            implicitHeight: 24
+            buttonRadius: Appearance.rounding.full
+            onClicked: activePlayer?.next()
+
+            contentItem: MaterialSymbol {
+                horizontalAlignment: Text.AlignHCenter
+                fill: 1
+                text: "skip_next"
+                iconSize: Appearance.font.pixelSize.large
+                color: Appearance.colors.colOnLayer1
+            }
+        }
+    }
 }

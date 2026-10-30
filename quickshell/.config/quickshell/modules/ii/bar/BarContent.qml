@@ -16,7 +16,7 @@ Item { // Bar content region
     property var brightnessMonitor: Brightness.getMonitorForScreen(screen)
     property real useShortenedForm: (Appearance.sizes.barHellaShortenScreenWidthThreshold >= screen?.width) ? 2 : (Appearance.sizes.barShortenScreenWidthThreshold >= screen?.width) ? 1 : 0
     readonly property int centerSideModuleWidth: (useShortenedForm == 2) ? Appearance.sizes.barCenterSideModuleWidthHellaShortened : (useShortenedForm == 1) ? Appearance.sizes.barCenterSideModuleWidthShortened : Appearance.sizes.barCenterSideModuleWidth
-    property alias barGroupActiveWindowBlur: barGroupActiveWindow.blurItem
+    property alias barGroupVisualizerBlur: barGroupVisualizer.blurItem
     property alias leftCenterGroupBlur: leftCenterGroup.blurItem
     property alias middleCenterGroupBlur: middleCenterGroup.blurItem
     property alias rightCenterGroupContentBlur: rightCenterGroupContent.blurItem
@@ -100,18 +100,15 @@ Item { // Bar content region
             //     }
             // }
 
-            // Active window in its own BarGroup
+            // Audio visualizer in its own BarGroup
             BarGroup {
-                id: barGroupActiveWindow
+                id: barGroupVisualizer
                 Layout.alignment: Qt.AlignVCenter
                 Layout.leftMargin: Appearance.rounding.screenRounding
                 Layout.fillHeight: true
-                visible: root.useShortenedForm === 0 && activeWindowItem.biggestWindow !== null
+                visible: root.useShortenedForm === 0
 
-                ActiveWindow {
-                    id: activeWindowItem
-                    Layout.fillHeight: true
-                }
+                CavaVisualizer {}
             }
 
             Item { Layout.fillWidth: true }
@@ -236,11 +233,15 @@ Item { // Bar content region
             spacing: 4
             layoutDirection: Qt.RightToLeft
 
+            PowerButton {
+                Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+                Layout.rightMargin: Appearance.rounding.screenRounding
+            }
+
             // Wifi/BT/indicators in their own BarGroup
             BarGroup {
                 id: barGroupIndicators
                 Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-                Layout.rightMargin: Appearance.rounding.screenRounding
                 toggled: GlobalStates.sidebarRightOpen
 
                 RippleButton {

@@ -36,15 +36,11 @@ Item {
             leftMargin: root.vertical ? 4 : 0
             rightMargin: root.vertical ? 4 : 0
         }
-        color: {
-            let hovered = background.effectiveHovered
-            let opHovered = Config.options.bar.shimmer ? Config.options.bar.shimmer.bgOpacityHovered : 0.25
-            let opNormal = Config.options.bar.shimmer ? Config.options.bar.shimmer.bgOpacityNormal : 0.15
-            return ColorUtils.transparentize(Appearance.colors.colOutlineVariant,hovered ? opHovered : opNormal ) 
-        }
+        // Same frosted tint as the right sidebar, slightly denser on hover
+        color: ColorUtils.applyAlpha(Appearance.colors.colLayer0, background.effectiveHovered ? 0.35 : 0.2)
         radius: Appearance.rounding.small
         border.width: 1
-        border.color: Qt.rgba(1, 1, 1, background.effectiveHovered ? 0.15 : 0.08)
+        border.color: background.effectiveHovered ? ColorUtils.mix(Appearance.colors.colLayer0Border, Appearance.colors.colOnLayer0, 0.7) : Appearance.colors.colLayer0Border
 
         Behavior on color {
             ColorAnimation { duration: 150 }
