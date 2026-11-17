@@ -4,20 +4,20 @@ require('base16-colorscheme').setup({
   base00 = "#1a110f",
   base01 = "#140c0a",
   base02 = "#231917",
-  base03 = "#53433f",
-  base04 = "#d8c2bc",
-  base05 = "#f1dfda",
+  base03 = "#53433e",
+  base04 = "#d8c2bb",
+  base05 = "#f1dfd9",
   base06 = "#392e2b",
-  base07 = "#423734",
+  base07 = "#423733",
 
-  base08 = "#d0bd7a",
-  base09 = "#d7c68d",
-  base0A = "#e7bdb1",
-  base0B = "#ffb59e",
-  base0C = "#52461a",
-  base0D = "#723521",
-  base0E = "#5d4037",
-  base0F = "#db9c8a",
+  base08 = "#cfbd7b",
+  base09 = "#d6c68e",
+  base0A = "#e7bdb0",
+  base0B = "#ffb59c",
+  base0C = "#51461a",
+  base0D = "#72351f",
+  base0E = "#5d4036",
+  base0F = "#db9c89",
 })
 
 
@@ -33,32 +33,32 @@ end
 
 -- Make selected text stand out more
 vim.api.nvim_set_hl(0, 'Visual', {
-  bg = '#723521',
-  fg = '#ffdbd0', -- normal text contrast
+  bg = '#72351f',
+  fg = '#ffdbcf', -- normal text contrast
 })
 
 -- Make "string" text contrast better
 set_hl_mutliple({ 'String', 'TSString' }, {
-  fg = '#c3aa54',
+  fg = '#c2aa56',
 })
 
 -- Grey out comments
 set_hl_mutliple({ 'TSComment', 'Comment' }, {
-  fg = '#a08c87',
+  fg = '#a08d86',
   italic = true,
 })
 
 -- Color in other highlight groups as you see fit!
 
 set_hl_mutliple({ 'TSMethod', 'Method' }, {
-  fg = '#d7c68d',
+  fg = '#d6c68e',
 })
 
 
 set_hl_mutliple({ 'TSFunction', 'Function' }, {
-  fg = '#e7bdb1',
+  fg = '#e7bdb0',
 })
 
 set_hl_mutliple({ 'Keyword', 'TSKeyword', 'TSKeywordFunction', 'TSRepeat' }, {
-  fg = '#8f4c36',
+  fg = '#8f4c34',
 })

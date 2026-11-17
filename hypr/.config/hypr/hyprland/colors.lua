@@ -6,8 +6,8 @@ hl.config({
 		col = {
 			active_border = {
 				colors = {
-					"rgba(ffb59eff)",
-					"rgba(271d1bff)",
+					"rgba(ffb59cff)",
+					"rgba(271d1aff)",
 				},
 				angle = 45,
 			},
@@ -21,5 +21,5 @@ hl.config({
 
 hl.window_rule({
 	match = { pin = 1 },
-	border_color = "rgba(ffb59eaa) rgba(ffb59e77)",
+	border_color = "rgba(ffb59caa) rgba(ffb59c77)",
 })

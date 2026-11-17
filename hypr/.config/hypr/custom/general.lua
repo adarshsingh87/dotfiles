@@ -28,7 +28,9 @@ hl.config({
 			size = 10,
 			passes = 3,
 			new_optimizations = true,
-			ignore_opacity = false,
+			-- true: Electron/Chromium windows mark their surface opaque, so with false
+			-- an opacity window rule makes them translucent but never blurred
+			ignore_opacity = true,
 			xray = false,
 			special = true,
 			-- vibrancy = 0.5,

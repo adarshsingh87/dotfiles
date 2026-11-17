@@ -123,3 +123,8 @@ output_path = '~/.t3/userdata/themes/matugen-dark.json'
 [templates.t3code-light]
 input_path = '~/.config/matugen/templates/t3code-light.json'
 output_path = '~/.t3/userdata/themes/matugen-light.json'
+
+[templates.helium]
+input_path = '~/.config/matugen/templates/helium-policy.json'
+output_path = '/etc/chromium/policies/managed/helium-theme.json'
+post_hook = 'pgrep -x helium >/dev/null && helium-browser --refresh-platform-policy || true'

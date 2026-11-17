@@ -39,6 +39,13 @@ hl.window_rule({
 	no_initial_focus = true,
 	workspace = "special silent",
 })
+-- Teams for Linux screen-share indicator window
+hl.window_rule({
+	name = "teams_screen_share",
+	match = { class = "^(teams-for-linux)$", initial_title = "^Teams for Linux - Screen is being shared$" },
+	no_initial_focus = true,
+	workspace = "special silent",
+})
 
 -- Opacity (windowrules.conf:40-89) - single active value, override implied
 hl.window_rule({ match = { class = "^(firefox)$" }, opacity = 0.9 })
@@ -51,6 +58,8 @@ hl.window_rule({ match = { class = "^([Cc]ode)$" }, opacity = 0.8 })
 hl.window_rule({ match = { class = "^(code-url-handler)$" }, opacity = 0.8 })
 hl.window_rule({ match = { class = "^(code-insiders-url-handler)$" }, opacity = 0.8 })
 hl.window_rule({ match = { class = "^(kitty)$" }, opacity = 0.8 })
+-- T3 Code: window is patched transparent (/usr/local/bin/t3code-transparent-patch); theme CSS sets the see-through backgrounds
+hl.window_rule({ match = { class = "^(com.t3tools.T3Code)$" }, opacity = 1.0 })
 -- hl.window_rule({ match = { class = "^(com.mitchellh.ghostty)$" }, opacity = 0.8 })
 hl.window_rule({ match = { class = "^(org.gnome.Nautilus)$" }, opacity = 0.6 })
 hl.window_rule({ match = { class = "^(org.kde.ark)$" }, opacity = 0.8 })
