@@ -125,8 +125,8 @@
             "weather": {
                 "enable": true,
                 "placementStrategy": "free",
-                "x": 2354.125,
-                "y": 36.08984375
+                "x": 2360.80078125,
+                "y": 26.37890625
             }
         }
     },
