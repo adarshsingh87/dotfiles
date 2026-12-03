@@ -5,3 +5,14 @@ vicinae/.local/share/vicinae/clipboard-data
 **/**/*.db-wal
 **/**/*.db-shm
 
+
+# Vicinae runtime state (history, usage stats, favicon cache, extension caches)
+vicinae/.local/share/vicinae/favicon
+vicinae/.local/share/vicinae/favicon-data/
+vicinae/.local/share/vicinae/search-history.json
+vicinae/.local/share/vicinae/metadata.json
+vicinae/.local/share/vicinae/support/
+vicinae/.local/share/vicinae/extension-manager.js
+
+# Rofi calculator history
+rofi/.local/share/rofi/rofi_calc_history
