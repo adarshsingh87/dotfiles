@@ -22,8 +22,8 @@ DOTFILES="$HOME/dotfiles"
 # Stow packages that are live on the current machine. waybar, swaync, wlogout, rio and rofi are
 # HyDE-era leftovers that nothing launches any more; add them here if you want them back.
 STOW_PACKAGES=(
-	fastfetch fish ghostty hypr illogical-impulse Kde Dolphin Kvantum kitty matugen nvim pypr
-	quickshell starship vicinae
+	fastfetch fish ghostty hypr illogical-impulse Kde Dolphin Kvantum kitty mailspring matugen nvim
+	pypr quickshell starship vicinae
 )
 
 # ---------------------------------------------------------------------------------------------
@@ -316,6 +316,27 @@ if [[ ! -f /etc/chromium/policies/managed/helium-theme.json ]]; then
 	echo '{}' | sudo tee /etc/chromium/policies/managed/helium-theme.json >/dev/null
 fi
 sudo chown "$USER:$USER" /etc/chromium/policies/managed/helium-theme.json
+
+# Mailspring: transparent window (so Hyprland blurs behind the matugen theme) + select the theme
+if ((WITH_APPS)); then
+	sudo install -Dm755 "$DOTFILES/system/usr/local/bin/mailspring-transparent-patch" \
+		/usr/local/bin/mailspring-transparent-patch
+	# Re-applies the patch after every mailspring upgrade
+	sudo install -Dm644 "$DOTFILES/system/etc/pacman.d/hooks/mailspring-transparent.hook" \
+		/etc/pacman.d/hooks/mailspring-transparent.hook
+	if [[ -f /opt/mailspring/resources/app.asar ]]; then
+		sudo /usr/local/bin/mailspring-transparent-patch
+	fi
+	# Automatic mode follows the system dark/light setting between the two matugen themes
+	# (stowed from mailspring/.config/Mailspring/packages)
+	ms_cfg="$HOME/.config/Mailspring/config.json"
+	mkdir -p "$(dirname "$ms_cfg")"
+	[[ -s "$ms_cfg" ]] || echo '{}' >"$ms_cfg"
+	jq '.["*"].core.theme = "ui-automatic"
+		| .["*"].core.appearance.darkThemeName = "ui-matugen-dark"
+		| .["*"].core.appearance.lightThemeName = "ui-matugen-light"' "$ms_cfg" >"$ms_cfg.tmp"
+	mv "$ms_cfg.tmp" "$ms_cfg"
+fi
 
 # SDDM with the astronaut theme
 sudo install -d /etc/sddm.conf.d

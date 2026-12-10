@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = mailspring
+
+[Action]
+Description = Patching Mailspring for a transparent window...
+When = PostTransaction
+Exec = /usr/local/bin/mailspring-transparent-patch
