@@ -9,91 +9,128 @@
 // Learn more about configuration at https://docs.vicinae.com/config
 
 {
-  "$schema": "https://vicinae.com/schemas/config.json",
-  "close_on_focus_loss": false,
-  "pop_to_root_on_close": true,
-  "activate_on_single_click": true,
-  "favicon_service": "none",
-  "search_files_in_root": true,
-  "theme": {
-    "dark": {
-      "name": "matugen",
-      "icon_theme": "Tela circle dracula"
-    }
-  },
-  "telemetry": {
-    "system_info": false
-  },
-  "launcher_window": {
-    "opacity": 0.35,
-    "client_side_decorations": {
-      "enabled": true,
-      "rounding": 15,
-      "border_width": 1
-    },
-    "dim_around": false,
-    "blur": {
-      "enabled": true
-    }
-  },
-  "fallbacks": [
-    "@tegola/store.raycast.duck-duck-go-search:index",
-    "files:search"
-  ],
-  "providers": {
-    "@leiserfg/store.vicinae.ssh": {
-      "enabled": true,
-      "preferences": {
-        "terminal": ""
+   "$schema": "https://vicinae.com/schemas/config.json",
+   "close_on_focus_loss": false,
+   "pop_to_root_on_close": true,
+   "activate_on_single_click": true,
+   "favicon_service": "none",
+   "search_files_in_root": true,
+   "theme": {
+      "dark": {
+         "name": "matugen",
+         "icon_theme": "Tela circle dracula"
       }
-    },
-    "@sovereign/store.vicinae.hypr-keybinds": {
-      "preferences": {
-        "keybindsConfigPath": "~/.config/hypr/keybindings.conf"
+   },
+   "telemetry": {
+      "system_info": false
+   },
+   "launcher_window": {
+      "opacity": 0.35,
+      "client_side_decorations": {
+         "enabled": true,
+         "rounding": 15,
+         "border_width": 1
+      },
+      "blur": {
+         "enabled": true
       }
-    },
-    "applications": {
-      "preferences": {
-        "paths": [
-          "/home/nokia3310/.local/share/applications",
-          "/home/nokia3310/.local/share/flatpak/exports/share/applications",
-          "/usr/share/applications",
-          "/var/lib/snapd/desktop/applications"
-        ]
+   },
+   "fallbacks": [
+      "@tegola/store.raycast.duck-duck-go-search:index",
+      "files:search"
+   ],
+   "providers": {
+      "@leiserfg/store.vicinae.ssh": {
+         "enabled": true,
+         "preferences": {
+            "terminal": ""
+         }
+      },
+      "@nikbpetrov/store.vicinae.it-tools": {
+         "preferences": {
+            "base-url": "https://sharevb-it-tools.vercel.app"
+         }
+      },
+      "@sovereign/store.vicinae.hypr-keybinds": {
+         "preferences": {
+            "keybindsConfigPath": "~/dotfiles/hypr/.config/hypr/hyprland/keybinds.lua"
+         }
+      },
+      "applications": {
+         "preferences": {
+            "paths": [
+               "/home/nokia3310/.local/share/applications",
+               "/home/nokia3310/.local/share/flatpak/exports/share/applications",
+               "/usr/share/applications",
+               "/var/lib/snapd/desktop/applications"
+            ]
+         }
+      },
+      "browser-extension": {
+         "enabled": false
+      },
+      "clipboard": {
+         "preferences": {
+            "encryption": false,
+            "eraseOnStartup": true,
+            "ignorePasswords": false,
+            "monitoring": true
+         }
+      },
+      "core": {
+         "entrypoints": {
+            "about": {
+               "enabled": false
+            },
+            "documentation": {
+               "enabled": false
+            },
+            "open-config-file": {
+               "enabled": false
+            },
+            "open-default-config": {
+               "enabled": false
+            },
+            "sponsor": {
+               "enabled": false
+            }
+         }
+      },
+      "developer": {
+         "enabled": false
+      },
+      "files": {
+         "preferences": {
+            "autoIndexing": true,
+            "excludedPaths": "**/node_modules/*",
+            "paths": "/home/nokia3310",
+            "watcherPaths": ""
+         }
+      },
+      "manage-shortcuts": {
+         "enabled": false
+      },
+      "power": {
+         "enabled": false
+      },
+      "snippets": {
+         "enabled": false,
+         "preferences": {
+            "enabled": true,
+            "undo": true,
+            "layout": "",
+            "prePasteDelay": "0",
+            "keyDelay": "2"
+         }
+      },
+      "system": {
+         "enabled": false
+      },
+      "theme": {
+         "enabled": false
+      },
+      "wm": {
+         "enabled": false
       }
-    },
-    "browser-extension": { "enabled": false },
-    "clipboard": {
-      "preferences": {
-        "encryption": false,
-        "eraseOnStartup": true,
-        "ignorePasswords": false,
-        "monitoring": true
-      }
-    },
-    "core": {
-      "entrypoints": {
-        "about": { "enabled": false },
-        "documentation": { "enabled": false },
-        "open-config-file": { "enabled": false },
-        "open-default-config": { "enabled": false },
-        "sponsor": { "enabled": false }
-      }
-    },
-    "developer": { "enabled": false },
-    "files": {
-      "preferences": {
-        "autoIndexing": true,
-        "excludedPaths": "**/node_modules/*",
-        "paths": "/home/nokia3310",
-        "watcherPaths": ""
-      }
-    },
-    "manage-shortcuts": { "enabled": false },
-    "power": { "enabled": false },
-    "snippets": { "enabled": false },
-    "system": { "enabled": false },
-    "theme": { "enabled": false },
-    "wm": { "enabled": false }
-  }
+   }
 }
