@@ -144,3 +144,7 @@ output_path = '~/.config/Mailspring/packages/ui-matugen-light/styles/ui-variable
 [templates.mailspring-light-theme]
 input_path = '~/.config/matugen/templates/mailspring/matugen-theme.less'
 output_path = '~/.config/Mailspring/packages/ui-matugen-light/styles/matugen-theme.less'
+
+[templates.teams-for-linux]
+input_path = '~/.config/matugen/templates/teams-for-linux.css'
+output_path = '~/.config/teams-for-linux/matugen.css'
