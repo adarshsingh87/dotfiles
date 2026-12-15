@@ -1,8 +1,12 @@
 -- Ported from dotfiles/hypr/.config/hypr/nvidia.conf:9-10,28
 -- GTX 1650 present, nvidia-drm backend active
-hl.env("LIBVA_DRIVER_NAME", "nvidia")
-hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
-hl.env("GBM_BACKEND", "nvidia-drm")
+-- Only when the nvidia module is loaded: on a machine without it (VM, AMD/Intel-only box) these
+-- point Hyprland at a GBM backend that doesn't exist and it fails to start.
+if is_file_exists("/proc/driver/nvidia/version") then
+	hl.env("LIBVA_DRIVER_NAME", "nvidia")
+	hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+	hl.env("GBM_BACKEND", "nvidia-drm")
+end
 
 -- Docked (on AC + an external monitor on the NVIDIA ports): make the GTX 1650 the primary
 -- renderer. Otherwise the UHD 630 composites everything and copies each frame of the

@@ -120,7 +120,17 @@ die() { printf '%sxx %s%s\n' "$c_red" "$*" "$c_reset" >&2; exit 1; }
 WARNINGS=()
 FAILED_AUR=()
 
-pac() { sudo pacman -S --needed --noconfirm "$@"; }
+pac() {
+	# Drop anything an installed package already provides (e.g. CachyOS ships tuned-ppd, which
+	# provides power-profiles-daemon). Asking for the real name would make pacman offer to remove
+	# the provider, and --noconfirm answers "no" to that, which aborts the whole transaction.
+	local p todo=()
+	for p in "$@"; do
+		pacman -T "$p" &>/dev/null || todo+=("$p")
+	done
+	((${#todo[@]})) || return 0
+	sudo pacman -S --needed --noconfirm "${todo[@]}"
+}
 
 aur() {
 	# One at a time so a single broken AUR package doesn't abort the whole run.
@@ -144,7 +154,9 @@ sudo -v || die "sudo failed; make sure $USER is in a sudoers group."
 # Keep sudo alive for the duration of the script (AUR builds can take a while).
 while true; do sudo -n true; sleep 50; kill -0 "$$" 2>/dev/null || exit; done 2>/dev/null &
 
-ping -c1 -W3 archlinux.org &>/dev/null || die "No network. Connect first (e.g. iwctl / nmcli / systemd-networkd)."
+# curl rather than ping: ICMP is often blocked (VirtualBox NAT, some routers) when HTTPS works fine.
+curl -fsS --max-time 10 -o /dev/null https://archlinux.org ||
+	die "No network. Connect first (e.g. iwctl / nmcli / systemd-networkd)."
 
 if [[ "$HOME" != "/home/nokia3310" ]]; then
 	warn "Several configs hardcode /home/nokia3310 (fish/config.fish, illogical-impulse/config.json, vicinae/settings.json, hyprlock/colors.conf, quickshell FirstRunExperience.qml). Fix those paths or use the same username."
@@ -202,25 +214,35 @@ if ((WITH_GPU)); then
 	gpus=$(lspci -nn | grep -Ei 'vga|3d|display' || true)
 	echo "$gpus"
 	gpu_pkgs=()
-	if grep -qi intel <<<"$gpus"; then gpu_pkgs+=(intel-media-driver vulkan-intel); fi
-	if grep -qiE 'amd|ati' <<<"$gpus"; then gpu_pkgs+=(vulkan-radeon); fi
+	# Match vendor names only: every line says "VGA compatible controller", and "compATIble"
+	# used to match a bare 'ati' pattern, so every machine got vulkan-radeon.
+	if grep -qi 'intel corporation' <<<"$gpus"; then gpu_pkgs+=(intel-media-driver vulkan-intel); fi
+	if grep -qiE 'advanced micro devices|\bATI\b|\bAMD\b' <<<"$gpus"; then gpu_pkgs+=(vulkan-radeon); fi
 	if grep -qi nvidia <<<"$gpus"; then
 		HAS_NVIDIA=1
-		gpu_pkgs+=(nvidia-open-dkms nvidia-utils libva-nvidia-driver egl-wayland)
-		# DKMS needs headers for every installed kernel
-		for k in linux linux-lts linux-zen linux-hardened; do
-			pacman -Qq "$k" &>/dev/null && gpu_pkgs+=("$k-headers")
-		done
+		if pacman -T NVIDIA-MODULE &>/dev/null; then
+			# A kernel module is already installed (CachyOS's installer/chwd puts in
+			# linux-cachyos-nvidia-open or nvidia-580xx-dkms). nvidia-open-dkms conflicts with it,
+			# and pacman --noconfirm refuses to remove it, which used to kill the script here.
+			echo "An NVIDIA kernel module is already installed, keeping it."
+			pacman -T nvidia-utils &>/dev/null || gpu_pkgs+=(nvidia-utils)
+		else
+			gpu_pkgs+=(nvidia-open-dkms nvidia-utils)
+			# DKMS needs headers for every installed kernel, including CachyOS's linux-cachyos*
+			for k in $(cat /usr/lib/modules/*/pkgbase 2>/dev/null | sort -u); do
+				pacman -Qq "$k" &>/dev/null && gpu_pkgs+=("$k-headers")
+			done
+		fi
+		gpu_pkgs+=(libva-nvidia-driver egl-wayland)
 		# Hybrid laptop (iGPU + NVIDIA)
-		if grep -qiE 'intel|amd' <<<"$(grep -vi nvidia <<<"$gpus")"; then gpu_pkgs+=(nvidia-prime); fi
+		if grep -qiE 'intel|advanced micro devices|\bAMD\b' <<<"$(grep -vi nvidia <<<"$gpus")"; then
+			gpu_pkgs+=(nvidia-prime)
+		fi
 	fi
 	if ((${#gpu_pkgs[@]})); then pac "${gpu_pkgs[@]}"; fi
 	if ((HAS_NVIDIA)); then
 		sudo systemctl enable nvidia-suspend.service nvidia-resume.service nvidia-hibernate.service
 	fi
-fi
-if ((!HAS_NVIDIA)) && ! lspci 2>/dev/null | grep -qi nvidia; then
-	warn "No NVIDIA GPU found, but hypr/custom/env.lua sets GBM_BACKEND=nvidia-drm and friends. Comment those out or Hyprland may not start."
 fi
 
 # ---------------------------------------------------------------------------------------------
@@ -315,7 +337,7 @@ sudo install -d -m755 /etc/chromium/policies/managed
 if [[ ! -f /etc/chromium/policies/managed/helium-theme.json ]]; then
 	echo '{}' | sudo tee /etc/chromium/policies/managed/helium-theme.json >/dev/null
 fi
-sudo chown "$USER:$USER" /etc/chromium/policies/managed/helium-theme.json
+sudo chown "$USER:$(id -gn)" /etc/chromium/policies/managed/helium-theme.json
 
 # Mailspring: transparent window (so Hyprland blurs behind the matugen theme) + select the theme
 if ((WITH_APPS)); then
@@ -349,7 +371,10 @@ Current=sddm-astronaut-theme
 EOF
 
 # Enabled (not started) so the TTY/network you're using now stays up until reboot.
-sudo systemctl enable NetworkManager.service bluetooth.service sddm.service systemd-timesyncd.service
+sudo systemctl enable NetworkManager.service bluetooth.service systemd-timesyncd.service
+# --force replaces an existing display-manager.service alias (plasmalogin, gdm, ly...), which
+# otherwise makes `enable` fail with "File ... already exists".
+sudo systemctl enable --force sddm.service
 for other in systemd-networkd iwd dhcpcd; do
 	if systemctl is-enabled "$other.service" &>/dev/null; then
 		warn "$other.service is enabled and may fight NetworkManager. Disable it once NM works: sudo systemctl disable $other"
@@ -384,7 +409,8 @@ xdg-user-dirs-update
 
 step "Finished"
 if ((${#FAILED_AUR[@]})); then
-	warn "These AUR packages failed to build: ${FAILED_AUR[*]} (retry with: yay -S ${FAILED_AUR[*]})"
+	# Appended directly: warn() would also print it here, before the loop prints it again.
+	WARNINGS+=("These AUR packages failed to build: ${FAILED_AUR[*]} (retry with: yay -S ${FAILED_AUR[*]})")
 fi
 for w in "${WARNINGS[@]}"; do printf '%s!! %s%s\n' "$c_yellow" "$w" "$c_reset"; done
 
